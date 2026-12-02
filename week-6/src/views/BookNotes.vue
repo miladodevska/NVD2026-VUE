@@ -1,11 +1,11 @@
 <script setup>
-import { inject } from 'vue'
+import { useShelfStore } from '@/stores/shelf'
 
 defineProps({
   book: { type: Object, required: true },
 })
 
-const { updateNotes } = inject('shelf')
+const shelf = useShelfStore()
 </script>
 
 <template>
@@ -15,7 +15,7 @@ const { updateNotes } = inject('shelf')
     rows="8"
     placeholder="Favourite quotes, thoughts, who recommended it…"
     :value="book.notes"
-    @input="updateNotes(book.id, $event.target.value)"
+    @input="shelf.updateNotes(book.id, $event.target.value)"
   ></textarea>
   <p class="muted">Notes are saved automatically.</p>
 </template>

@@ -1,12 +1,13 @@
 <script setup>
-import { provide } from 'vue'
-import { useBooks } from './composables/useBooks'
+import { onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useShelfStore } from './stores/shelf'
 
-const appName = import.meta.env.VITE_APP_TITLE
-const shelf = useBooks()
-const { stats } = shelf
+const appName = 'BookNook'
+const shelf = useShelfStore()
+const { stats } = storeToRefs(shelf)
 
-provide('shelf', shelf)
+onMounted(() => shelf.loadSeed())
 </script>
 
 <template>

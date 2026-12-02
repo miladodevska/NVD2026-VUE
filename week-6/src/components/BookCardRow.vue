@@ -1,11 +1,11 @@
 <script setup>
-import { inject } from 'vue'
+import { useShelfStore } from '@/stores/shelf'
 
 defineProps({
   book: { type: Object, required: true },
 })
 
-const { setStatus, removeBook } = inject('shelf')
+const shelf = useShelfStore()
 </script>
 
 <template>
@@ -14,10 +14,10 @@ const { setStatus, removeBook } = inject('shelf')
       {{ book.title }}
     </RouterLink>
     <span class="muted">{{ book.author }}</span>
-    <BaseButton @click="setStatus(book.id, book.status === 'read' ? 'want' : 'read')">
+    <BaseButton @click="shelf.setStatus(book.id, book.status === 'read' ? 'want' : 'read')">
       {{ book.status === 'read' ? 'Mark unread' : 'Mark read' }}
     </BaseButton>
-    <BaseButton @click="removeBook(book.id)">Remove</BaseButton>
+    <BaseButton @click="shelf.remove(book.id)">Remove</BaseButton>
   </div>
 </template>
 

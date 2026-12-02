@@ -1,14 +1,13 @@
 <script setup>
-import { computed } from 'vue'
-import { useShelfStore } from '@/stores/shelf'
+import { computed, inject } from 'vue'
 import { coverUrl } from '@/utils/cover'
 
 const props = defineProps({
   id: { type: String, required: true },
 })
 
-const shelf = useShelfStore()
-const book = computed(() => shelf.getById(props.id))
+const { books } = inject('shelf')
+const book = computed(() => books.value.find((book) => book.id === props.id))
 </script>
 
 <template>
@@ -23,6 +22,12 @@ const book = computed(() => shelf.getById(props.id))
       <!-- the child route (Overview or Notes) renders here and receives the book -->
       <RouterView :book="book" />
     </div>
+  </section>
+
+  <section v-else>
+    <h2>Book not found</h2>
+    <p class="muted">There's no book with the id “{{ id }}” on your shelf.</p>
+    <RouterLink to="/">Back to my shelf</RouterLink>
   </section>
 </template>
 

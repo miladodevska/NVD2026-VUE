@@ -10,7 +10,9 @@ const { setStatus, removeBook } = inject('shelf')
 
 <template>
   <div class="row" :class="{ read: book.status === 'read' }">
-    <strong class="title">{{ book.title }}</strong>
+    <RouterLink class="title" :to="{ name: 'book', params: { id: book.id } }">
+      {{ book.title }}
+    </RouterLink>
     <span class="muted">{{ book.author }}</span>
     <BaseButton @click="setStatus(book.id, book.status === 'read' ? 'want' : 'read')">
       {{ book.status === 'read' ? 'Mark unread' : 'Mark read' }}
@@ -30,6 +32,11 @@ const { setStatus, removeBook } = inject('shelf')
 
 .title {
   flex: 1;
+}
+
+.title {
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .read .title {

@@ -24,7 +24,12 @@ export function useBooks() {
     },
   })
 
+  function isOnShelf(id) {
+    return books.value.some((book) => book.id === id)
+  }
+
   function addBook(book) {
+    if (book.id && isOnShelf(book.id)) return
     books.value.push({ id: crypto.randomUUID(), status: 'want', ...book })
   }
 
@@ -59,5 +64,5 @@ export function useBooks() {
   watch(books, (value) => localStorage.setItem('booknook', JSON.stringify(value)), { deep: true })
   onMounted(load)
 
-  return { books, isLoading, error, stats, allRead, addBook, setStatus, removeBook }
+  return { books, isLoading, error, stats, allRead, isOnShelf, addBook, setStatus, removeBook }
 }

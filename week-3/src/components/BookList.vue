@@ -1,13 +1,11 @@
-<script>
+<script setup>
 import BookCard from './BookCard.vue'
 
-export default {
-  components: { BookCard },
-  props: {
-    books: { type: Array, required: true },
-  },
-  emits: ['update-status', 'remove'],
-}
+defineProps({
+  books: { type: Array, required: true },
+})
+
+const emit = defineEmits(['update-status', 'remove'])
 </script>
 
 <template>
@@ -16,8 +14,8 @@ export default {
       v-for="book in books"
       :key="book.id"
       :book="book"
-      @update-status="(id, status) => $emit('update-status', id, status)"
-      @remove="(id) => $emit('remove', id)"
+      @update-status="(id, status) => emit('update-status', id, status)"
+      @remove="(id) => emit('remove', id)"
     />
   </div>
   <p v-else class="muted">

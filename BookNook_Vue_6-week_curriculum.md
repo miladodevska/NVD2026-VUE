@@ -1,17 +1,16 @@
-# Vue 3 in 7 Weeks — BookNook Curriculum
+# Vue 3 in 6 Weeks — BookNook Curriculum
 
 Nov 21, 2026 · @Milica
 
 ## Course overview
 
-Over 7 classes of 90 minutes, you and the students live-code one app, **BookNook**, a personal reading list. Each week it picks up the concepts from that week's chapter. By week 7 it is a routed, Pinia-backed single-page app that searches the Open Library catalogue.
+Over six classes of 90 minutes, you and the students live-code one app, **BookNook**, a personal reading list. Each week it picks up the concepts from that week's chapter. By week 6 it is a routed, Pinia-backed single-page app that searches the Open Library catalogue.
 
 Every chapter has a natural place in this app, so no concept gets bolted on just to show it:
 
 - A list of books → `v-for`, `v-model`, methods (Ch1)
 - Search, filters and stats → computed properties; saving the shelf → watchers; loading seed data → async methods (Ch2)
-- Splitting the cards, form and filters into components → props, events, slots and refs (Ch3–4)
-- Reusing book and search logic → composables (Ch5)
+- Splitting the shelf into components and extracting its logic → props, events, slots, refs and composables (Ch4–5)
 - An API client shared across the app → plugins, provide/inject, global and dynamic components (Ch6)
 - Separate Shelf, Discover and Book-detail pages → Vue Router (Ch7)
 - The same shelf on every page → state patterns, then Pinia (Ch9–10)
@@ -22,12 +21,12 @@ The book's own exercises still matter. Use one as the 15–20 minute concept dem
 
 | Time | Block | What happens |
 | --- | --- | --- |
-| 0–10 min | Recap and catch-up | Anyone behind checks out the `week-N-start` tag. |
+| 0–10 min | Recap and catch-up | Anyone behind opens the previous week’s finished folder. |
 | 10–30 min | Concept demo | One small, isolated example, usually a book exercise, so the idea is seen before it goes into the app. |
 | 30–85 min | Live-code BookNook | You drive, the students code along. |
-| 85–90 min | Wrap-up | Commit, tag `week-N-end`, set homework. |
+| 85–90 min | Wrap-up | Commit the live-code changes and set homework. |
 
-Each week below lists a **cut line**. If you run behind, everything after it moves to homework and the start tag for the next class already includes it.
+Each week below lists a **cut line**. If you run behind, move the remaining steps to homework. The finished checkpoint includes those steps.
 
 ### Prerequisites for students
 
@@ -37,44 +36,35 @@ Each week below lists a **cut line**. If you run behind, everything after it mov
 
 ## Project roadmap
 
-The app works at the end of every class. Each week adds one layer, and weeks 4 and 7 are refactors that leave the app looking the same while the code changes underneath.
+Each class has a runnable BookNook checkpoint. Week 3 reorganizes the shelf around components and composables. Week 6 moves shared state to Pinia.
 
 | Week | Book chapters | What BookNook gains | Book exercises to borrow |
 | --- | --- | --- | --- |
 | 1 | Ch1 Starting Your First Vue Project | One-component reading list: add a book, mark it read, remove it | 1.01–1.12, Activity 1.01 |
 | 2 | Ch2 Working with Data | Search, status filter, stats, "mark all read", saving to localStorage, async seed data | 2.01–2.06, Activity 2.01 |
-| 3 | Ch3 Vite and Vue Devtools + Ch4 Nesting Components | `.env` app title, Devtools debugging, split into `BookForm`, `BookList`, `BookCard`, `BaseCard`, `BookFilters` | 3.01–3.02, 4.01–4.05, Activity 4.01 |
-| 4 | Ch5 The Composition API | Every component moved to `<script setup>`, with `useBooks()` and `useSearch()` composables | 5.01–5.07, Activity 5.01 |
-| 5 | Ch6 Global Component Composition | Open Library search through an API plugin, global base components, a provided `shelf`, grid/list layout switcher | 6.01–6.03, Activity 6.01 |
-| 6 | Ch7 Routing | Shelf, Discover, Book detail (nested Overview/Notes tabs), 404 page, lazy routes | 7.01–7.05, Activity 7.01 |
-| 7 | Ch9 The State of Vue + Ch10 State Management | A global `reactive` store as a stepping stone, then a Pinia `shelf` store, a `beforeEnter` guard using the store, final demo | 9.01–9.03, 10.01–10.03, Activity 10.01 |
+| 3 | Ch4 Nesting Components + Ch5 The Composition API | Split the shelf into components using `<script setup>` and extract `useBooks()` and `useSearch()` | 4.01–4.05, 5.01–5.07, Activities 4.01 and 5.01 |
+| 4 | Ch6 Global Component Composition | Open Library search through an API plugin, global base components, a provided `shelf`, grid/list layout switcher | 6.01–6.03, Activity 6.01 |
+| 5 | Ch7 Routing | Shelf, Discover, Book detail (nested Overview/Notes tabs), 404 page, lazy routes | 7.01–7.05, Activity 7.01 |
+| 6 | Ch9 The State of Vue + Ch10 State Management | A module-level state demo, a Pinia shelf store, a Discover store and a route guard | 9.01–9.03, 10.01–10.03, Activities 9.01 and 10.01 |
 
 ## Setup and versions
 
-The book's code was written for the 2022–23 releases, and npm now serves newer ones. The APIs this course uses are unchanged in current versions. I installed the latest Vue Router and Pinia and confirmed that `createRouter`, `createWebHistory`, `RouterLink`, `useRoute`, `createPinia`, `defineStore` and `storeToRefs` are all still exported.
-
-| Package | In the book's repo | Latest on npm (Nov 2026) |
-| --- | --- | --- |
-| vue | 3.2.x | 3.5.46 |
-| vite | 2.7 – 4.0 | 8.3.8 |
-| vue-router | 4.0 – 4.1 | 5.5.1 |
-| pinia | 2.0.x | 4.1.0 |
-| create-vue | n/a | 3.24.0 (needs Node ^22.18 or ≥24.12) |
+The checkpoints use Vue 3.5 and Vite 8. The book's older examples may use different tooling. See each checkpoint's `package.json` for its dependency ranges.
 
 What students will see that differs from the book:
 
-- `npm create vue@latest` asks more questions than the book's screenshots show. Answer **No** to everything in week 1. Router and Pinia are installed by hand in weeks 6 and 7 so students see what each one adds.
-- The scaffold offers Vue DevTools as a Vite plugin (an in-page panel). The browser extension the book describes still works, so pick one and use it all course.
-- `defineModel()` (Vue 3.4+) is newer than the book. It is introduced in week 4 as a shortcut for component `v-model`.
+- Follow the Week 1 scaffold options below. Install Vue Router in Week 5 and Pinia in Week 6 so students see what each adds.
+- The checkpoints include the Vue DevTools Vite plugin. The in-page panel is available for demos and debugging.
+- `defineModel()` (Vue 3.4+) is newer than the book. It is introduced in week 3 as a shortcut for component `v-model`.
 - Vue Router 5 also supports optional file-based routing. This course keeps the book's classic `routes` array.
 
 ### Before week 1
 
-1. Build the whole app yourself once, ideally a week ahead, and commit `package-lock.json` so every student installs the same versions.
-2. Keep one instructor repo and tag it at the end of each class: `week-1-end`, which is also `week-2-start`, and so on. A student who missed a class runs `git checkout week-3-start` and is caught up.
-3. Students install VS Code with the **Vue (Official)** extension, plus Chrome or Firefox with Vue DevTools.
-4. Prepare `public/books.json` with 10–12 seed books (the full file is in week 2, step 5). It is first used in week 2.
-5. Week 5 uses the free [Open Library Search API](https://openlibrary.org/dev/docs/api/search). It needs no key: `https://openlibrary.org/search.json?q=dune&limit=10`. Covers come from `https://covers.openlibrary.org/b/id/<cover_i>-M.jpg` ([Covers API](https://openlibrary.org/dev/docs/api/covers)). Keep `limit` small, because a classroom shares one IP address.
+1. Run the checkpoints you plan to demo before class.
+2. Use the preceding checkpoint to start a class. For example, open `week-2/` to start Week 3. Each folder contains a complete app and its own `package.json`.
+3. Students install VS Code with the **Vue (Official)** extension. Use the Vue DevTools plugin included in each checkpoint for optional debugging.
+4. Use the ten starter books in `week-2/public/books.json` for the Week 2 loading demo.
+5. Week 4 uses the free [Open Library Search API](https://openlibrary.org/dev/docs/api/search). It needs no key: `https://openlibrary.org/search.json?q=dune&limit=10`. Covers come from `https://covers.openlibrary.org/b/id/<cover_i>-M.jpg` ([Covers API](https://openlibrary.org/dev/docs/api/covers)). Keep `limit` small, because a classroom shares one IP address.
 
 ## Week 1 — Your first Vue project (Ch1)
 
@@ -451,7 +441,7 @@ export default {
 
 **Outcome:** the list can be searched and filtered, shows live stats, survives a page refresh, and loads its first books asynchronously.
 
-**Concepts:** computed properties vs methods (caching), computed setters, `watch` with `deep` and `immediate`, and async methods with loading and error states.
+**Concepts:** computed properties and caching, writable computed properties, deep watchers, lifecycle hooks, and async methods with loading and error states.
 
 **Book material:** Ex 2.01 (computed), 2.02 (computed setter), 2.03 (watcher, "Shop Watcher"), 2.04 (deep watcher), 2.05 (async fetch), 2.06 (methods vs watchers vs computed). Activity 2.01 (fetching a blog from a headless CMS) is optional practice.
 
@@ -459,7 +449,7 @@ export default {
 
 #### Step 1 — A computed `stats` object (\~8 min)
 
-Add a `computed` option after `data()`, then replace the header's subtitle. Change a book's status and show the numbers update; then explain that a computed value is cached until `books` changes, while a method runs on every render.
+Add a `computed` option after `data()`, then replace the header's subtitle. Change a book's status and show the numbers update. Vue caches the computed value until a reactive dependency changes. A method called in the template runs each time that component renders.
 
 ```js
   computed: {
@@ -605,7 +595,7 @@ In `data()`, replace the hard-coded array with `books: [],` and add `isLoading: 
     },
 ```
 
-Clear local storage once (DevTools → Application → Local storage → delete `booknook`) to watch the seed load.
+Use a fresh browser session or a different localhost port to demonstrate the seed fetch. Checkpoints on the same origin share the `booknook` localStorage key, so the saved shelf takes precedence.
 
 #### Step 6 — Loading, error and empty states (\~6 min)
 
@@ -824,55 +814,34 @@ export default {
 
 **Watch out for:** side effects inside a computed (it should only return a value); a watcher without `deep: true`, which won't fire when a book's `status` changes; forgetting that files in `public/` are served from `/`.
 
-## Week 3 — Vite, Vue Devtools and nesting components (Ch3 + Ch4)
+## Week 3 — Nesting components and the Composition API (Ch4 + Ch5)
 
-**Outcome:** the 200-line `App.vue` is split into five components. App stays the single source of truth: props go down, events come up.
+**Outcome** — Start from Week 2's single-component shelf. Split it into a form, filters, a list and cards. Extract the shelf and filtering logic into composables. Each card now has a status selector and the form refocuses the title field after submission.
 
-**Concepts:** the Vite dev server and HMR, `vite.config.js` and the `@` alias, `public/` vs `src/assets`, `.env` and `import.meta.env`, `build` / `preview`. Then Vue Devtools (component tree, editing state, the events timeline). Then props with types and validators, `emits`, component `v-model`, named slots and template refs.
+**Concepts** — Props and validation, emitted events, named and fallback slots, template refs and component `v-model`. Use `<script setup>`, `ref`, `computed`, `watch` and `onMounted` as you move the Options API logic from Week 2 into composables.
 
-**Book material:** Ex 3.01 (create a Vite project), 3.02 (Devtools). Ex 4.01–4.02 (props, types, validation), 4.03 (props + computed), 4.04 (slots and named slots), 4.05 (template refs). Activity 4.01 (`MessageEditor` emits to `MessageFeed`) is the same split we do here.
+**Book material** — Ex 4.01 (first props), 4.02 (passing reactive data as props), 4.03 (validating an object prop), 4.04 (named slots), 4.05 (template refs) and Activity 4.01 (message editor and feed). Ex 5.01–5.02 (`setup()` and props), 5.03 (`ref` and `reactive`), 5.04 (computed values), 5.05 (watchers), 5.06 (lifecycle hooks), 5.07 (composables) and Activity 5.01 (blog composables).
 
-This is the densest week. Have empty component files ready so no time goes on creating them.
+**Concept demo** — Render one card with a book prop and a header slot. Have its button emit an event with the book ID, then update the book in the parent. Point out how the updated prop flows back down. Use the supplied styles and paste longer blocks during the live code.
 
-```
-App.vue                 (owns books, search, filters)
-├─ BookForm.vue         emits add
-├─ BookFilters.vue      v-model:search, v-model:status
-└─ BookList.vue         prop books · re-emits update-status, remove
-   └─ BookCard.vue      prop book · emits update-status, remove
-      └─ BaseCard.vue   slots: header, default, actions
+[Chapter 4 slides](Presentations/Chapter_4_Nesting_Components.pptx)
+
+```text
+App.vue                 creates useBooks() and passes books to useSearch()
+├─ BookForm.vue         keeps drafts and emits add
+├─ BookFilters.vue      binds search, status and allRead with component v-model
+└─ BookList.vue         accepts results and forwards card events
+   └─ BookCard.vue      accepts a book and emits update-status and remove
+      └─ BaseCard.vue   provides header, default and actions slots
 ```
 
 ### Live-code steps
 
-#### Step 1 — Environment variables, build and preview (\~5 min)
+Open `week-2/` as the starting point. Create the new files in steps 1–7 while the original `App.vue` remains runnable, then wire them in at step 8. The finished checkpoint is in `week-3/`.
 
-Create `.env` in the project root (next to `package.json`). Only variables that start with `VITE_` reach the browser code.
+#### Step 1 — BaseCard and named slots (\~4 min)
 
-`.env`
-
-```bash
-VITE_APP_TITLE=BookNook
-```
-
-In `App.vue`'s `data()`, change the first line to read the title from it:
-
-```js
-      appName: import.meta.env.VITE_APP_TITLE,
-```
-
-Restart `npm run dev` (Vite reads `.env` at startup). Then show what ships to production:
-
-```bash
-npm run build
-npm run preview
-```
-
-Point out the hashed files in `dist/assets` and that `public/books.json` was copied as-is. Then do the Devtools tour from the concept demo on the running app.
-
-#### Step 2 — `BaseCard`: a layout component with named slots (\~8 min)
-
-Create `src/components/BaseCard.vue`. It has no script: it only arranges whatever the parent passes into its `header`, default and `actions` slots. `$slots.header` lets it skip an empty header.
+Create a reusable card shell. The parent places content into the named `header` and `actions` slots and into the default body slot.
 
 `src/components/BaseCard.vue`
 
@@ -913,363 +882,9 @@ Create `src/components/BaseCard.vue`. It has no script: it only arranges whateve
 </style>
 ```
 
-#### Step 3 — `BookCard`: props, validation and emits (\~10 min)
+#### Step 2 — BookCard, props and events (\~7 min)
 
-Create `src/components/BookCard.vue`. The card never changes the book itself; it emits an event and lets `App` decide. The status `<select>` replaces week 1's toggle button.
-
-`src/components/BookCard.vue`
-
-```vue
-<script>
-import BaseCard from './BaseCard.vue'
-
-const STATUSES = { want: 'To read', reading: 'Reading', read: 'Read' }
-
-export default {
-  components: { BaseCard },
-  props: {
-    book: {
-      type: Object,
-      required: true,
-      validator: (book) => book.status in STATUSES,
-    },
-  },
-  emits: ['update-status', 'remove'],
-  data() {
-    return { statuses: STATUSES }
-  },
-}
-</script>
-
-<template>
-  <BaseCard :class="{ read: book.status === 'read' }">
-    <template #header>
-      <strong class="title">{{ book.title }}</strong>
-      <span v-if="book.year" class="muted"> ({{ book.year }})</span>
-    </template>
-
-    <p class="muted">by {{ book.author }}</p>
-
-    <template #actions>
-      <select :value="book.status" @change="$emit('update-status', book.id, $event.target.value)">
-        <option v-for="(label, value) in statuses" :key="value" :value="value">
-          {{ label }}
-        </option>
-      </select>
-      <button @click="$emit('remove', book.id)">Remove</button>
-    </template>
-  </BaseCard>
-</template>
-
-<style scoped>
-p {
-  margin: 0;
-}
-
-select {
-  flex: 1;
-  min-width: 0;
-}
-
-.read .title {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-</style>
-```
-
-#### Step 4 — `BookList`: loop, re-emit and a fallback slot (\~8 min)
-
-Create `src/components/BookList.vue`. It re-emits the card's events upward. Point out that this is "prop drilling"; weeks 5 and 7 remove it. The `empty` slot has fallback text that the parent can override.
-
-`src/components/BookList.vue`
-
-```vue
-<script>
-import BookCard from './BookCard.vue'
-
-export default {
-  components: { BookCard },
-  props: {
-    books: { type: Array, required: true },
-  },
-  emits: ['update-status', 'remove'],
-}
-</script>
-
-<template>
-  <div v-if="books.length" class="book-list">
-    <BookCard
-      v-for="book in books"
-      :key="book.id"
-      :book="book"
-      @update-status="(id, status) => $emit('update-status', id, status)"
-      @remove="(id) => $emit('remove', id)"
-    />
-  </div>
-  <p v-else class="muted">
-    <slot name="empty">No books here yet.</slot>
-  </p>
-</template>
-
-<style scoped>
-.book-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-</style>
-```
-
-#### Step 5 — `BookForm`: local state, an `add` event and a template ref (\~8 min)
-
-Create `src/components/BookForm.vue`. The form owns its own inputs and only tells the parent about a finished book. `ref="titleInput"` gives the component a handle on the DOM element, so it can put the cursor back in the title field.
-
-`src/components/BookForm.vue`
-
-```vue
-<script>
-export default {
-  emits: ['add'],
-  data() {
-    return { title: '', author: '' }
-  },
-  methods: {
-    submit() {
-      const title = this.title.trim()
-      if (!title) return
-
-      this.$emit('add', { title, author: this.author.trim() || 'Unknown author' })
-      this.title = ''
-      this.author = ''
-      this.$refs.titleInput.focus()
-    },
-  },
-}
-</script>
-
-<template>
-  <form class="book-form" @submit.prevent="submit">
-    <input ref="titleInput" v-model="title" placeholder="Title" />
-    <input v-model="author" placeholder="Author" />
-    <button type="submit">Add book</button>
-  </form>
-  <p v-show="title" class="muted">Press Enter to add “{{ title }}”</p>
-</template>
-
-<style scoped>
-.book-form {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-
-.book-form input {
-  flex: 1;
-}
-</style>
-```
-
-#### Step 6 — `BookFilters`: three component v-models (\~8 min)
-
-Create `src/components/BookFilters.vue`. `v-model:search="x"` on a component is shorthand for passing a `search` prop and listening for `update:search`.
-
-`src/components/BookFilters.vue`
-
-```vue
-<script>
-export default {
-  props: {
-    search: { type: String, default: '' },
-    status: { type: String, default: 'all' },
-    allRead: { type: Boolean, default: false },
-  },
-  emits: ['update:search', 'update:status', 'update:allRead'],
-}
-</script>
-
-<template>
-  <div class="filters">
-    <input
-      type="search"
-      placeholder="Search title or author"
-      :value="search"
-      @input="$emit('update:search', $event.target.value)"
-    />
-    <select :value="status" @change="$emit('update:status', $event.target.value)">
-      <option value="all">All books</option>
-      <option value="want">Want to read</option>
-      <option value="reading">Reading</option>
-      <option value="read">Read</option>
-    </select>
-    <label>
-      <input
-        type="checkbox"
-        :checked="allRead"
-        @change="$emit('update:allRead', $event.target.checked)"
-      />
-      Mark all as read
-    </label>
-  </div>
-</template>
-
-<style scoped>
-.filters {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.filters input[type='search'] {
-  flex: 1;
-}
-</style>
-```
-
-#### Step 7 — Rewire `App.vue` (\~8 min)
-
-Replace `App.vue` completely. The state, computed properties, watcher and loading stay here; the template is now just the four components. `toggleRead` becomes `setStatus`, and `addBook` receives the book from the form's event. The scoped styles moved into the components, so `App.vue` has none.
-
-`src/App.vue`
-
-```vue
-<script>
-import BookForm from './components/BookForm.vue'
-import BookFilters from './components/BookFilters.vue'
-import BookList from './components/BookList.vue'
-
-export default {
-  components: { BookForm, BookFilters, BookList },
-  data() {
-    return {
-      appName: import.meta.env.VITE_APP_TITLE,
-      books: [],
-      search: '',
-      statusFilter: 'all',
-      isLoading: false,
-      error: null,
-    }
-  },
-  computed: {
-    stats() {
-      const count = (status) => this.books.filter((book) => book.status === status).length
-      return {
-        total: this.books.length,
-        want: count('want'),
-        reading: count('reading'),
-        read: count('read'),
-      }
-    },
-    visibleBooks() {
-      const query = this.search.trim().toLowerCase()
-      return this.books
-        .filter((book) => this.statusFilter === 'all' || book.status === this.statusFilter)
-        .filter(
-          (book) =>
-            book.title.toLowerCase().includes(query) || book.author.toLowerCase().includes(query),
-        )
-        .sort((a, b) => a.title.localeCompare(b.title))
-    },
-    allRead: {
-      get() {
-        return this.books.length > 0 && this.books.every((book) => book.status === 'read')
-      },
-      set(value) {
-        this.books.forEach((book) => {
-          book.status = value ? 'read' : 'want'
-        })
-      },
-    },
-  },
-  watch: {
-    books: {
-      handler(books) {
-        localStorage.setItem('booknook', JSON.stringify(books))
-      },
-      deep: true,
-    },
-  },
-  created() {
-    this.loadBooks()
-  },
-  methods: {
-    async loadBooks() {
-      const saved = localStorage.getItem('booknook')
-      if (saved) {
-        this.books = JSON.parse(saved)
-        return
-      }
-
-      this.isLoading = true
-      try {
-        const response = await fetch('/books.json')
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        this.books = await response.json()
-      } catch (err) {
-        this.error = err.message
-      } finally {
-        this.isLoading = false
-      }
-    },
-    addBook(book) {
-      this.books.push({ id: crypto.randomUUID(), status: 'want', ...book })
-    },
-    setStatus(id, status) {
-      const book = this.books.find((book) => book.id === id)
-      if (book) book.status = status
-    },
-    removeBook(id) {
-      this.books = this.books.filter((book) => book.id !== id)
-    },
-  },
-}
-</script>
-
-<template>
-  <header>
-    <h1>{{ appName }}</h1>
-    <p class="muted">
-      {{ stats.read }} of {{ stats.total }} read · {{ stats.reading }} reading now ·
-      {{ stats.want }} to read
-    </p>
-  </header>
-
-  <BookForm @add="addBook" />
-  <BookFilters v-model:search="search" v-model:status="statusFilter" v-model:allRead="allRead" />
-
-  <p v-if="isLoading" class="muted">Loading your shelf…</p>
-  <p v-else-if="error" class="error">Couldn't load books: {{ error }}</p>
-  <BookList v-else :books="visibleBooks" @update-status="setStatus" @remove="removeBook">
-    <template #empty>
-      {{ books.length ? 'No books match your search.' : 'Your shelf is empty. Add your first book above.' }}
-    </template>
-  </BookList>
-</template>
-```
-
-**Cut line:** after step 5. If `BookFilters` becomes homework, keep week 2's filter markup inside `App.vue` until then.
-
-**Homework:** open the Devtools events timeline and watch `add`, `update-status` and `remove` fire as you use the app. Read Ch5 up to composables.
-
-**Watch out for:** mutating a prop (`book.status = 'read'` inside `BookCard`; Devtools and the console will warn); kebab-case vs camelCase event names; leaving out `emits`.
-
-## Week 4 — The Composition API (Ch5)
-
-**Outcome:** the app looks exactly the same, but every component uses `<script setup>` and the book logic lives in two composables. `App.vue`'s script shrinks to about 15 lines.
-
-**Concepts:** `setup()` vs `<script setup>`, `ref` vs `reactive` and `.value`, `computed`, `watch` / `watchEffect`, `onMounted`, `defineProps` / `defineEmits`, and composables as plain functions that return reactive state. Also `defineModel()` (Vue 3.4+, not in the book).
-
-**Book material:** Ex 5.01–5.02 (`setup()` and props), 5.03 (`ref` vs `reactive`), 5.04 (computed), 5.05 (watch), 5.06 (lifecycle hooks), 5.07 (composables: `useMovies`, `useSearch`). Activity 5.01 (a blog with `useBlogs` / `useSearch` / `useListActions`) has nearly the same structure as BookNook's composables.
-
-### Live-code steps
-
-Options API and `<script setup>` components can be mixed freely, so the app keeps working after every step.
-
-#### Step 1 — `BookCard` with `<script setup>` (\~10 min)
-
-Rewrite the script of `src/components/BookCard.vue`. Top-level variables are available to the template, `defineProps` and `defineEmits` need no import, and `emit(...)` replaces `$emit(...)`. Note the validator: `defineProps` is hoisted out of `setup`, so it can't use the local `STATUSES` constant (the build fails if you try).
+Pass a book to the card with a validated prop. The status selector emits an ID and a new status. Its parent handles the change. The template can use top-level imports and bindings from `<script setup>`. The `defineProps` validator is hoisted, so it needs the literal status values here.
 
 `src/components/BookCard.vue`
 
@@ -1328,7 +943,9 @@ select {
 </style>
 ```
 
-#### Step 2 — `BookList` (\~5 min)
+#### Step 3 — BookList and event forwarding (\~5 min)
+
+Render the cards with `v-for` and a stable book ID. Component events reach the direct parent, so the list forwards each card event to `App.vue`. The `empty` slot lets App supply shelf-specific text.
 
 `src/components/BookList.vue`
 
@@ -1368,9 +985,9 @@ const emit = defineEmits(['update-status', 'remove'])
 </style>
 ```
 
-#### Step 3 — `BookForm`: `ref()` for inputs and the template ref (\~7 min)
+#### Step 4 — BookForm and template refs (\~7 min)
 
-`ref()` holds both the input values and the DOM element. In script you read and write `.value`; the template unwraps refs for you.
+Give the form its own title and author drafts. On submit it emits the cleaned values, clears the fields and focuses the title input via a template ref. In script use `.value`. Vue unwraps these refs in the template.
 
 `src/components/BookForm.vue`
 
@@ -1417,9 +1034,9 @@ function submit() {
 </style>
 ```
 
-#### Step 4 — `BookFilters` with `defineModel()` (\~5 min)
+#### Step 5 — BookFilters and component v-model (\~5 min)
 
-`defineModel()` (Vue 3.4+) declares the prop and the `update:` event in one line, and returns a ref you can bind with `v-model` directly. Compare it with last week's version.
+Show the expanded contract for one model. `v-model:search="search"` passes `:search="search"` and listens for `@update:search="search = $event"`. Inside the child, `defineModel('search')` declares both and gives the input a ref to bind to.
 
 `src/components/BookFilters.vue`
 
@@ -1457,9 +1074,9 @@ const allRead = defineModel('allRead', { type: Boolean, default: false })
 </style>
 ```
 
-#### Step 5 — The `useBooks()` composable (\~15 min)
+#### Step 6 — Move shelf logic into useBooks() (\~13 min)
 
-Create `src/composables/useBooks.js` and move everything about the shelf into it: state, computed values, actions, persistence and loading. `onMounted` inside a composable runs when the component that calls it mounts.
+Translate Week 2's `data()`, computed values, persistence watcher and load hook to `ref`, `computed`, `watch` and `onMounted`. The component that calls the composable owns this instance of the shelf. Return the refs and the actions that update them.
 
 `src/composables/useBooks.js`
 
@@ -1529,9 +1146,9 @@ export function useBooks() {
 }
 ```
 
-#### Step 6 — The `useSearch()` composable (\~5 min)
+#### Step 7 — Move filtering into useSearch() (\~5 min)
 
-Create `src/composables/useSearch.js`. It takes the books ref as an argument, so it can filter any list.
+Take the shelf ref as an argument and derive the filtered, sorted results with `computed`. The query and status filter are local to this composable call.
 
 `src/composables/useSearch.js`
 
@@ -1557,9 +1174,9 @@ export function useSearch(books) {
 }
 ```
 
-#### Step 7 — `App.vue` with `<script setup>` (\~8 min)
+#### Step 8 — Wire the shelf in App.vue (\~7 min)
 
-Replace the script block. The template only changes `visibleBooks` to `results`.
+Replace the Week 2 single-file component. Instantiate the shelf once, pass its books to the search composable and send the results to the list. Change a status and trace the event from the card to the list to the shelf action. Compare the updated cards and global counts, then reload to check persistence.
 
 `src/App.vue`
 
@@ -1571,7 +1188,7 @@ import BookList from './components/BookList.vue'
 import { useBooks } from './composables/useBooks'
 import { useSearch } from './composables/useSearch'
 
-const appName = import.meta.env.VITE_APP_TITLE
+const appName = 'BookNook'
 const { books, isLoading, error, stats, allRead, addBook, setStatus, removeBook } = useBooks()
 const { search, statusFilter, results } = useSearch(books)
 </script>
@@ -1598,13 +1215,13 @@ const { search, statusFilter, results } = useSearch(books)
 </template>
 ```
 
-**Cut line:** if you run short, move steps 2–4 to homework, not steps 5–7. The remaining Options API components keep working next to the new ones, but week 5 builds on the composables.
+**Cut line** — If time is short, live-code one card's props and events and the `useBooks()` translation. Copy the remaining files from `week-3/` and trace the finished app in class. Have students recreate the form and filters for practice.
 
-**Homework:** write `useLocalStorage(key, defaultValue)` and use it inside `useBooks` in place of the two `localStorage` calls.
+**Homework** — Rebuild `BookForm` and `BookFilters`, then try extracting `useLocalStorage(key, defaultValue)` from `useBooks`.
 
-**Watch out for:** a missing `.value` in script (the template unwraps refs, script doesn't); destructuring a `reactive()` object, which loses reactivity (use `toRefs`). Keep state **inside** the composable function for now. Ask the class what would happen if `books` sat outside it; that question opens week 7.
+**Watch out for** missing `.value` in script and editing a book directly inside a card. The composable keeps its state inside the function. Moving that state to module scope is the experiment in Week 6.
 
-## Week 5 — Global component composition (Ch6)
+## Week 4 — Global component composition (Ch6)
 
 **Outcome:** a Discover panel searches Open Library through a custom API plugin. Shelf actions are provided app-wide instead of drilled through props, base components are registered globally, and a toggle switches cards between grid and list layouts.
 
@@ -1794,7 +1411,7 @@ import DiscoverPanel from './components/DiscoverPanel.vue'
 import { useBooks } from './composables/useBooks'
 import { useSearch } from './composables/useSearch'
 
-const appName = import.meta.env.VITE_APP_TITLE
+const appName = 'BookNook'
 const { books, isLoading, error, stats, allRead, isOnShelf, addBook, setStatus, removeBook } =
   useBooks()
 const { search, statusFilter, results } = useSearch(books)
@@ -2081,11 +1698,11 @@ const layout = ref('grid')
 
 **Watch out for:** calling `inject` outside `setup`; `app.use` placed after `app.mount`; covers that are blank images when a book has no `cover_i` (add `?default=false` to get a 404 instead); the whole class searching at once, since everyone shares one IP address.
 
-## Week 6 — Routing (Ch7)
+## Week 5 — Routing (Ch7)
 
 **Outcome:** BookNook becomes a multi-page SPA with My Shelf (`/`), Discover (`/discover`), a Book detail page with nested Overview and Notes tabs (`/books/:id`, `/books/:id/notes`), and a 404 page.
 
-**Concepts:** `createRouter` / `createWebHistory`, `<RouterView>` and `<RouterLink>` (with active-link styling), named routes, dynamic params with `props: true`, nested `children`, lazy-loaded routes, route `meta`, and navigation hooks (`afterEach` here, `beforeEnter` in week 7). Also programmatic navigation with `useRouter().push`.
+**Concepts:** `createRouter` / `createWebHistory`, `<RouterView>` and `<RouterLink>` (with active-link styling), named routes, dynamic params with `props: true`, nested `children`, lazy-loaded routes, route `meta`, and navigation hooks (`afterEach` here, `beforeEnter` in week 6). Also programmatic navigation with `useRouter().push`.
 
 **Book material:** Ex 7.01 (install, `RouterView`), 7.02 (`RouterLink` navigation), 7.03 (params, `props: true`, query), 7.04 (`beforeEnter` guards, error route), 7.05 (nested routes). Activity 7.01 (a message app with nested list/editor routes, guards and lazy loading) is a strong homework option.
 
@@ -2198,7 +1815,7 @@ Replace `App.vue`. It still owns the shelf and provides all of it, but the shelf
 import { provide } from 'vue'
 import { useBooks } from './composables/useBooks'
 
-const appName = import.meta.env.VITE_APP_TITLE
+const appName = 'BookNook'
 const shelf = useBooks()
 const { stats } = shelf
 
@@ -2355,7 +1972,7 @@ Add this rule to the scoped styles of both cards, above `.read .title`, so the l
 
 #### Step 8 — `BookDetailView` with nested routes (\~10 min)
 
-Create `src/views/BookDetailView.vue`. It receives `id` as a prop (`props: true`), finds the book, and passes it to the child route through `<RouterView :book="book" />`. Unknown ids show a "not found" message for now; week 7 replaces this with a route guard.
+Create `src/views/BookDetailView.vue`. It receives `id` as a prop (`props: true`), finds the book, and passes it to the child route through `<RouterView :book="book" />`. Unknown ids show a "not found" message for now; week 6 replaces this with a route guard.
 
 `src/views/BookDetailView.vue`
 
@@ -2545,15 +2162,15 @@ Create `src/views/NotFoundView.vue`. The catch-all route `/:pathMatch(.*)*` send
 
 **Cut line:** after step 8. Steps 9–11 can be homework, but the Overview, Notes and 404 routes show an error until their files exist.
 
-**Homework:** try `/books/nope`. Ask students why a `beforeEnter` guard couldn't check whether the book exists yet (guards run outside components, so they can't `inject` the shelf). Week 7 fixes it.
+**Homework:** try `/books/nope`. Ask students where the shelf lives. The Week 5 shelf is provided by the root component and is available to its descendants. In Week 6 the guard reads the Pinia store.
 
 **Watch out for:** route params always arrive as strings; typos in route names fail without an obvious error; history mode needs an SPA fallback on the production server (Vite dev handles it for you).
 
-## Week 7 — The state of Vue and state management with Pinia (Ch9 + Ch10)
+## Week 6 — The state of Vue and state management with Pinia (Ch9 + Ch10)
 
 **Outcome:** the provide/inject wiring and the `useBooks` composable are replaced by one Pinia store. Every page, the router guard and Devtools all read the same shelf, and the class ends with a demo of the finished app.
 
-**Concepts (Ch9):** the three ways to share state that students have already used: a common ancestor with props and events (week 3), provide/inject (weeks 5–6), and a module-level `reactive` store. Then why a dedicated library helps: Devtools integration, structure, and use outside components.
+**Concepts (Ch9):** the three ways to share state that students have already used: a common ancestor with props and events (week 3), provide/inject (weeks 4–5), and a module-level `reactive` store. Then why a dedicated library helps: Devtools integration, structure, and use outside components.
 
 **Concepts (Ch10):** `createPinia`, `defineStore` with `state` / `getters` / `actions`, `storeToRefs`, `$subscribe`, `$reset`, the Pinia tab in Devtools, and using a store inside a router guard.
 
@@ -2582,7 +2199,7 @@ export function useBooks() {
 npm i pinia
 ```
 
-Create `src/stores/shelf.js`. Map it to what students know: `state` is `data()`, `getters` are computed properties, `actions` are methods. The state reads `localStorage` synchronously, so the store has the books before any page or guard asks for them.
+Create `src/stores/shelf.js`. Map it to what students know: `state` is `data()`, `getters` are computed properties, `actions` are methods. The store restores saved books from `localStorage` synchronously. On a first visit, the app fetches the starter shelf after mounting.
 
 `src/stores/shelf.js`
 
@@ -2694,7 +2311,7 @@ import { onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useShelfStore } from './stores/shelf'
 
-const appName = import.meta.env.VITE_APP_TITLE
+const appName = 'BookNook'
 const shelf = useShelfStore()
 const { stats } = storeToRefs(shelf)
 
@@ -2918,7 +2535,7 @@ const shelf = useShelfStore()
 
 #### Step 7 — `BookDetailView` (\~3 min)
 
-The book comes from the `getById` getter. The "Book not found" section from week 6 is gone, because the guard in step 11 stops unknown ids before this page renders. Keep `v-if="book"`: right after a remove, the book is gone before the page navigates away.
+The book comes from the `getById` getter. The "Book not found" section from week 5 is gone, because the guard in step 11 stops unknown ids before this page renders. Keep `v-if="book"`: right after a remove, the book is gone before the page navigates away.
 
 `src/views/BookDetailView.vue`
 
@@ -3234,7 +2851,7 @@ Delete `src/composables/useBooks.js`; nothing imports it any more. Open Devtools
 
 #### Step 11 — The route guard payoff (\~4 min)
 
-Replace `src/router/index.js`. The `beforeEnter` guard runs before the page renders, outside any component, which is why `inject` couldn't work here in week 6 but a store can. Try `/books/nope`: it now redirects to the 404 page.
+Replace `src/router/index.js`. The `beforeEnter` guard runs before the page renders and reads the Pinia shelf directly. Start on My shelf so any initial seed fetch finishes, then try `/books/nope` to see the 404 page.
 
 `src/router/index.js`
 
@@ -3255,7 +2872,7 @@ const routes = [
     path: '/books/:id',
     component: () => import('@/views/BookDetailView.vue'),
     props: true,
-    // Guards run outside components: inject() can't work here, a store can
+    // The guard reads the shared Pinia shelf before rendering the detail route.
     beforeEnter: (to) => (useShelfStore().getById(to.params.id) ? true : '/not-found'),
     children: [
       { path: '', name: 'book', component: () => import('@/views/BookOverview.vue') },
@@ -3282,7 +2899,7 @@ router.afterEach((to) => {
 
 **Cut line:** after step 10. If time is short, show step 11 as finished code.
 
-**After the course:** suggested next chapters are Ch8 (animate the list with `<TransitionGroup>`), Ch11 (unit tests with Vitest), Ch12 (end-to-end tests with Cypress), and Ch13 (deploying BookNook, including the SPA fallback from week 6).
+**After the course:** suggested next chapters are Ch8 (animate the list with `<TransitionGroup>`), Ch11 (unit tests with Vitest), Ch12 (end-to-end tests with Cypress), and Ch13 (deploying BookNook, including the SPA fallback from week 5).
 
 **Watch out for:** destructuring a store without `storeToRefs` (the values stop updating); calling `useShelfStore()` at the top of `router/index.js` before Pinia is installed (call it inside the guard); the `this` keyword in arrow-function getters (use the `state` argument).
 
@@ -3290,7 +2907,7 @@ router.afterEach((to) => {
 
 ### Book data model
 
-Every book has the same shape, whether it was typed in (week 1), seeded from `books.json` (week 2) or added from Open Library (week 5). Use Open Library work ids such as `OL45804W` in the seed file, so the Discover "On your shelf" check and the `/books/:id` routes work for every book.
+Every book has the same shape, whether it was typed in (week 1), seeded from `books.json` (week 2) or added from Open Library (week 4). Use Open Library work ids such as `OL45804W` in the seed file, so the Discover "On your shelf" check and the `/books/:id` routes work for every book.
 
 ```js
 {
@@ -3300,11 +2917,11 @@ Every book has the same shape, whether it was typed in (week 1), seeded from `bo
   year: 1965,               // from the seed file or Open Library
   coverId: 11481354,        // Open Library cover_i, or null
   status: 'read',           // 'want' | 'reading' | 'read'
-  notes: '',                // added in week 6
+  notes: '',                // added in week 5
 }
 ```
 
-### Final file structure (end of week 7)
+### Final file structure (end of week 6)
 
 ```
 src/
@@ -3329,14 +2946,13 @@ src/
    ├─ BaseCard.vue  ├─ BaseButton.vue  ├─ BookForm.vue  ├─ BookFilters.vue
    ├─ BookList.vue  ├─ BookCardGrid.vue  ├─ BookCardRow.vue  └─ DiscoverPanel.vue
 public/books.json          seed data (week 2)
-.env                       VITE_APP_TITLE (week 3)
 ```
 
 ### Stretch goals for fast students
 
 - Reading goal for the year ("12 books in 2027") as a Pinia getter with a progress ring.
 - Drag to reorder the "Reading" list.
-- Dark mode: a `theme` value provided from `App.vue` (week 5) or kept in a small Pinia store (week 7).
+- Dark mode: a `theme` value provided from `App.vue` (week 4) or kept in a small Pinia store (week 6).
 - Export and import the shelf as a JSON file.
 - Pagination on Discover with Open Library's `page` parameter.
 - A `/stats` page, lazy-loaded, that charts books read per year.

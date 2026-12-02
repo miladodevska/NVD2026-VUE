@@ -1,17 +1,17 @@
 <script setup>
-import { inject } from 'vue'
 import { useRouter } from 'vue-router'
+import { useShelfStore } from '@/stores/shelf'
 
 const props = defineProps({
   book: { type: Object, required: true },
 })
 
 const STATUSES = { want: 'Want to read', reading: 'Reading', read: 'Read' }
-const { setStatus, removeBook } = inject('shelf')
+const shelf = useShelfStore()
 const router = useRouter()
 
 function remove() {
-  removeBook(props.book.id)
+  shelf.remove(props.book.id)
   router.push({ name: 'shelf' })
 }
 </script>
@@ -26,7 +26,7 @@ function remove() {
     </template>
     <dt>Status</dt>
     <dd>
-      <select :value="book.status" @change="setStatus(book.id, $event.target.value)">
+      <select :value="book.status" @change="shelf.setStatus(book.id, $event.target.value)">
         <option v-for="(label, value) in STATUSES" :key="value" :value="value">
           {{ label }}
         </option>

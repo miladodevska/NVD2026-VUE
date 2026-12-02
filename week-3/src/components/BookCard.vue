@@ -1,22 +1,18 @@
-<script>
+<script setup>
 import BaseCard from './BaseCard.vue'
 
 const STATUSES = { want: 'To read', reading: 'Reading', read: 'Read' }
 
-export default {
-  components: { BaseCard },
-  props: {
-    book: {
-      type: Object,
-      required: true,
-      validator: (book) => book.status in STATUSES,
-    },
+defineProps({
+  book: {
+    type: Object,
+    required: true,
+    // defineProps is hoisted out of setup, so the validator can't use STATUSES
+    validator: (book) => ['want', 'reading', 'read'].includes(book.status),
   },
-  emits: ['update-status', 'remove'],
-  data() {
-    return { statuses: STATUSES }
-  },
-}
+})
+
+const emit = defineEmits(['update-status', 'remove'])
 </script>
 
 <template>
@@ -29,12 +25,12 @@ export default {
     <p class="muted">by {{ book.author }}</p>
 
     <template #actions>
-      <select :value="book.status" @change="$emit('update-status', book.id, $event.target.value)">
-        <option v-for="(label, value) in statuses" :key="value" :value="value">
+      <select :value="book.status" @change="emit('update-status', book.id, $event.target.value)">
+        <option v-for="(label, value) in STATUSES" :key="value" :value="value">
           {{ label }}
         </option>
       </select>
-      <button @click="$emit('remove', book.id)">Remove</button>
+      <button @click="emit('remove', book.id)">Remove</button>
     </template>
   </BaseCard>
 </template>

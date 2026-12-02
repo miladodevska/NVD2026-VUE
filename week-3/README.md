@@ -1,6 +1,6 @@
 # BookNook — end of week 3
 
-Week 3: Vite, Vue Devtools and nesting components (Ch3 + Ch4). This folder holds the finished code for week 3 of the *Vue 3 in 7 Weeks — BookNook* curriculum. Students who missed the class can start week 4 from here.
+Week 3: Nesting components and the Composition API (Ch4 + Ch5). This folder holds the finished code for week 3 of the *Vue 3 in 6 Weeks — BookNook* curriculum. Students who missed the class can start week 4 from here.
 
 ## Run it
 
@@ -18,4 +18,4 @@ npm run build    # production build into dist/
 npm run preview  # serve the production build
 ```
 
-Recommended: VS Code with the Vue (Official) extension, and the Vue DevTools browser extension.
+VS Code with the Vue (Official) extension is recommended. The included Vue DevTools plugin is available for debugging.

@@ -1,6 +1,6 @@
 # BookNook — end of week 6
 
-Week 6: Routing (Ch7). This folder holds the finished code for week 6 of the *Vue 3 in 7 Weeks — BookNook* curriculum. Students who missed the class can start week 7 from here.
+Week 6: The state of Vue and Pinia (Ch9 + Ch10). This folder holds the finished code for week 6 of the *Vue 3 in 6 Weeks — BookNook* curriculum. This is the final app.
 
 ## Run it
 
@@ -18,4 +18,4 @@ npm run build    # production build into dist/
 npm run preview  # serve the production build
 ```
 
-Recommended: VS Code with the Vue (Official) extension, and the Vue DevTools browser extension.
+VS Code with the Vue (Official) extension is recommended. The included Vue DevTools plugin is available for debugging.

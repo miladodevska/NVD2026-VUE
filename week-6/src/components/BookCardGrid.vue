@@ -1,5 +1,5 @@
 <script setup>
-import { inject } from 'vue'
+import { useShelfStore } from '@/stores/shelf'
 import { coverUrl } from '@/utils/cover'
 
 defineProps({
@@ -11,7 +11,7 @@ defineProps({
 })
 
 const STATUSES = { want: 'To read', reading: 'Reading', read: 'Read' }
-const { setStatus, removeBook } = inject('shelf')
+const shelf = useShelfStore()
 </script>
 
 <template>
@@ -27,12 +27,12 @@ const { setStatus, removeBook } = inject('shelf')
     <p class="muted">by {{ book.author }}</p>
 
     <template #actions>
-      <select :value="book.status" @change="setStatus(book.id, $event.target.value)">
+      <select :value="book.status" @change="shelf.setStatus(book.id, $event.target.value)">
         <option v-for="(label, value) in STATUSES" :key="value" :value="value">
           {{ label }}
         </option>
       </select>
-      <BaseButton @click="removeBook(book.id)">Remove</BaseButton>
+      <BaseButton @click="shelf.remove(book.id)">Remove</BaseButton>
     </template>
   </BaseCard>
 </template>

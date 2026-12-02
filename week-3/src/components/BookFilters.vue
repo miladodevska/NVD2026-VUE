@@ -1,36 +1,19 @@
-<script>
-export default {
-  props: {
-    search: { type: String, default: '' },
-    status: { type: String, default: 'all' },
-    allRead: { type: Boolean, default: false },
-  },
-  emits: ['update:search', 'update:status', 'update:allRead'],
-}
+<script setup>
+const search = defineModel('search', { type: String, default: '' })
+const status = defineModel('status', { type: String, default: 'all' })
+const allRead = defineModel('allRead', { type: Boolean, default: false })
 </script>
 
 <template>
   <div class="filters">
-    <input
-      type="search"
-      placeholder="Search title or author"
-      :value="search"
-      @input="$emit('update:search', $event.target.value)"
-    />
-    <select :value="status" @change="$emit('update:status', $event.target.value)">
+    <input v-model="search" type="search" placeholder="Search title or author" />
+    <select v-model="status">
       <option value="all">All books</option>
       <option value="want">Want to read</option>
       <option value="reading">Reading</option>
       <option value="read">Read</option>
     </select>
-    <label>
-      <input
-        type="checkbox"
-        :checked="allRead"
-        @change="$emit('update:allRead', $event.target.checked)"
-      />
-      Mark all as read
-    </label>
+    <label><input v-model="allRead" type="checkbox" /> Mark all as read</label>
   </div>
 </template>
 

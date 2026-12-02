@@ -24,23 +24,13 @@ export function useBooks() {
     },
   })
 
-  function isOnShelf(id) {
-    return books.value.some((book) => book.id === id)
-  }
-
   function addBook(book) {
-    if (book.id && isOnShelf(book.id)) return
     books.value.push({ id: crypto.randomUUID(), status: 'want', ...book })
   }
 
   function setStatus(id, status) {
     const book = books.value.find((book) => book.id === id)
     if (book) book.status = status
-  }
-
-  function updateNotes(id, notes) {
-    const book = books.value.find((book) => book.id === id)
-    if (book) book.notes = notes
   }
 
   function removeBook(id) {
@@ -69,16 +59,5 @@ export function useBooks() {
   watch(books, (value) => localStorage.setItem('booknook', JSON.stringify(value)), { deep: true })
   onMounted(load)
 
-  return {
-    books,
-    isLoading,
-    error,
-    stats,
-    allRead,
-    isOnShelf,
-    addBook,
-    setStatus,
-    updateNotes,
-    removeBook,
-  }
+  return { books, isLoading, error, stats, allRead, addBook, setStatus, removeBook }
 }

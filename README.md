@@ -1,8 +1,8 @@
-# Vue 3 in 7 Weeks: BookNook
+# Vue 3 in 6 Weeks: BookNook
 
-Course materials for a 7-week Vue 3 course (one 90-minute class a week), based on the book *Frontend Development Projects with Vue.js 3* (Packt). Over the 7 classes we live-code one app together: **BookNook**, a personal reading list. Each week the app picks up the concepts from that week's chapter.
+Course materials for six 90-minute Vue 3 classes, based on *Frontend Development Projects with Vue.js 3* (Packt). Students build **BookNook**, a personal reading list that grows from one component into a routed app with shared state.
 
-The full curriculum, with every live-coding step and all the code, is in [BookNook_Vue_7-week_curriculum.md](BookNook_Vue_7-week_curriculum.md). The slides are in [Presentations](Presentations).
+The [curriculum](BookNook_Vue_6-week_curriculum.md) contains the live-coding steps and code. The slides are in [Presentations](Presentations).
 
 ## The app
 
@@ -17,7 +17,7 @@ The books come from three places, one more each time the app grows:
 
 1. **Week 1:** three books written into the code.
 2. **Week 2:** 10 starter books in `public/books.json`, loaded with `fetch`.
-3. **Week 5:** the free [Open Library Search API](https://openlibrary.org/dev/docs/api/search), which needs no key, plus covers from the [Covers API](https://openlibrary.org/dev/docs/api/covers).
+3. **Week 4:** the free [Open Library Search API](https://openlibrary.org/dev/docs/api/search), which needs no key, plus covers from the [Covers API](https://openlibrary.org/dev/docs/api/covers).
 
 ## Weekly plan
 
@@ -25,25 +25,24 @@ The books come from three places, one more each time the app grows:
 | --- | --- | --- | --- |
 | 1 | Ch1 Starting Your First Vue Project | Vite project, `data()`, interpolation, directives, `v-model`, `v-for`, methods, scoped styles | One component: add a book, mark it read, remove it |
 | 2 | Ch2 Working with Data | Computed properties, watchers, async methods | Search, status filter, stats, "mark all read", saving to `localStorage`, seed data from `books.json` |
-| 3 | Ch3 Vite and Vue Devtools + Ch4 Nesting Components | `.env` files, Devtools, props, events, slots, template refs, component `v-model` | Split into `BookForm`, `BookList`, `BookCard`, `BaseCard`, `BookFilters` |
-| 4 | Ch5 The Composition API | `<script setup>`, `ref`, `reactive`, `computed`, `watch`, composables | Same app on the Composition API, with `useBooks()` and `useSearch()` |
-| 5 | Ch6 Global Component Composition | Plugins, provide/inject, global components, dynamic components | Open Library search through an API plugin, grid/list layout switcher |
-| 6 | Ch7 Routing | Vue Router, dynamic and nested routes, lazy loading | Pages: My shelf, Discover, Book detail (Overview/Notes tabs), 404 |
-| 7 | Ch9 The State of Vue + Ch10 State Management | Shared `reactive` state, Pinia stores, route guards | One Pinia `shelf` store for the whole app, final demo |
+| 3 | Ch4 Nesting Components + Ch5 The Composition API | Props, events, slots, template refs, component `v-model`, `<script setup>`, composables | A form, filters, list and cards, with shelf and search logic in `useBooks()` and `useSearch()` |
+| 4 | Ch6 Global Component Composition | Plugins, provide/inject, global components, dynamic components | Open Library search through an API plugin, grid/list layout switcher |
+| 5 | Ch7 Routing | Vue Router, dynamic and nested routes, lazy loading | My shelf, Discover, book details with Overview and Notes tabs, 404 |
+| 6 | Ch9 The State of Vue + Ch10 State Management | Shared reactive state, Pinia stores, route guards | A shared shelf store, a store for Discover results and a guard for missing books |
 
 ## Repository structure
 
 ```
-week-1/ … week-7/      the finished app at the end of each class
-Presentations/         slides for each chapter
-BookNook_Vue_7-week_curriculum.md   full curriculum with every coding step
+week-1/ … week-6/      the finished app at the end of each class
+Presentations/         slides for Chapters 1, 2 and 4
+BookNook_Vue_6-week_curriculum.md   full curriculum with every coding step
 ```
 
-Each `week-N` folder is the starting point for week N+1, so a student who missed a class can catch up from the previous week's folder.
+Each `week-N` folder is the finished checkpoint for that class. Start the next class from the previous checkpoint. For example, use `week-1/` to begin Week 2 and `week-2/` to demo the finished exercise.
 
 ## Running a week
 
-You need [Node.js](https://nodejs.org) 22.18 or newer (or 24.12+), [VS Code](https://code.visualstudio.com) with the **Vue (Official)** extension, and the Vue DevTools browser extension.
+Use [Node.js](https://nodejs.org) 22.18+ on the 22.x line, or 24.12+. [VS Code](https://code.visualstudio.com) with the **Vue (Official)** extension is recommended. Each week includes the Vue DevTools Vite plugin for optional debugging.
 
 ```sh
 cd week-3
@@ -51,8 +50,8 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173. From week 3 on, copy `.env.example` to `.env` first: it sets the app title.
+Then open http://localhost:5173.
 
 ## Versions
 
-Vue 3.5, Vite 8, Vue Router 5 (week 6) and Pinia 4 (week 7). The book was written for older releases, but every API used in the course still works the same way.
+The snapshots use Vue 3.5 and Vite 8. Week 5 introduces Vue Router and Week 6 introduces Pinia. See each week's `package.json` for its dependency ranges.

@@ -1,20 +1,20 @@
-<script>
-export default {
-  emits: ['add'],
-  data() {
-    return { title: '', author: '' }
-  },
-  methods: {
-    submit() {
-      const title = this.title.trim()
-      if (!title) return
+<script setup>
+import { ref } from 'vue'
 
-      this.$emit('add', { title, author: this.author.trim() || 'Unknown author' })
-      this.title = ''
-      this.author = ''
-      this.$refs.titleInput.focus()
-    },
-  },
+const emit = defineEmits(['add'])
+
+const title = ref('')
+const author = ref('')
+const titleInput = ref(null)
+
+function submit() {
+  const cleanTitle = title.value.trim()
+  if (!cleanTitle) return
+
+  emit('add', { title: cleanTitle, author: author.value.trim() || 'Unknown author' })
+  title.value = ''
+  author.value = ''
+  titleInput.value.focus()
 }
 </script>
 

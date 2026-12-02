@@ -1,9 +1,9 @@
 import { ref, inject } from 'vue'
 
-// Pass in a ref (e.g. from a store) to keep the results somewhere longer-lived
-export function useBookSearch(results = ref([])) {
+export function useBookSearch() {
   const api = inject('api')
 
+  const results = ref([])
   const isSearching = ref(false)
   const error = ref(null)
 
