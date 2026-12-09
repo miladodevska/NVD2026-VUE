@@ -74,6 +74,8 @@ What students will see that differs from the book:
 
 **Book material:** Ex 1.01 (first component), 1.02–1.03 (interpolation and directives), 1.04 (`v-model`), 1.05–1.07 (`v-for` over arrays and objects), 1.08–1.10 (methods), 1.11–1.12 (SCSS and CSS modules). Activity 1.01, a dynamic shopping list, is the closest match to this week's app.
 
+[Chapter 1 slides](Presentations/Chapter_1_Starting_Your_First_Vue_Project-1.pptx) — slides 7–8 introduce BookNook: the finished app with the 6-week roadmap, and where the books come from. Each Chapter 1 topic slide shows its live-code step in full, in the same order as the final `App.vue`. The exercise slides are left out.
+
 ### Live-code steps
 
 #### Step 1 — Scaffold the project (\~10 min)
@@ -444,6 +446,8 @@ export default {
 **Concepts:** computed properties and caching, writable computed properties, deep watchers, lifecycle hooks, and async methods with loading and error states.
 
 **Book material:** Ex 2.01 (computed), 2.02 (computed setter), 2.03 (watcher, "Shop Watcher"), 2.04 (deep watcher), 2.05 (async fetch), 2.06 (methods vs watchers vs computed). Activity 2.01 (fetching a blog from a headless CMS) is optional practice.
+
+[Chapter 2 slides](Presentations/Chapter_2_Working_with_Data.pptx)
 
 ### Live-code steps
 
@@ -818,13 +822,13 @@ export default {
 
 **Outcome** — Start from Week 2's single-component shelf. Split it into a form, filters, a list and cards. Extract the shelf and filtering logic into composables. Each card now has a status selector and the form refocuses the title field after submission.
 
-**Concepts** — Props and validation, emitted events, named and fallback slots, template refs and component `v-model`. Use `<script setup>`, `ref`, `computed`, `watch` and `onMounted` as you move the Options API logic from Week 2 into composables.
+**Concepts** — Props and validation, emitted events, named and fallback slots, template refs and component `v-model`. Use `<script setup>`, `ref`, `computed`, `watch` and `onMounted` as you move the Options API logic from Week 2 into composables. Compare `ref` with `reactive` on the slides; BookNook itself only uses `ref`, because `removeBook` replaces the whole array.
 
 **Book material** — Ex 4.01 (first props), 4.02 (passing reactive data as props), 4.03 (validating an object prop), 4.04 (named slots), 4.05 (template refs) and Activity 4.01 (message editor and feed). Ex 5.01–5.02 (`setup()` and props), 5.03 (`ref` and `reactive`), 5.04 (computed values), 5.05 (watchers), 5.06 (lifecycle hooks), 5.07 (composables) and Activity 5.01 (blog composables).
 
 **Concept demo** — Render one card with a book prop and a header slot. Have its button emit an event with the book ID, then update the book in the parent. Point out how the updated prop flows back down. Use the supplied styles and paste longer blocks during the live code.
 
-[Chapter 4 slides](Presentations/Chapter_4_Nesting_Components.pptx)
+[Chapter 4 + 5 slides](Presentations/Chapter_4_5_Components_and_Composition_API.pptx) — the Chapter 4 slides carry steps 1–5 in `<script setup>` form. A Chapter 5 divider follows, then six slides: Options API → `<script setup>`, `ref()` vs `reactive()`, step 6 (`useBooks()` over two slides), step 7 (`useSearch()`) and step 8 (`App.vue`'s script). The step slides show each step's full code from `week-3/`. Exercises 4.01–4.03 are left out of the deck.
 
 ```text
 App.vue                 creates useBooks() and passes books to useSearch()

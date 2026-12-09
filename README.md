@@ -34,7 +34,7 @@ The books come from three places, one more each time the app grows:
 
 ```
 week-1/ … week-6/      the finished app at the end of each class
-Presentations/         slides for Chapters 1, 2 and 4
+Presentations/         slides for Chapters 1, 2 and 4 + 5
 BookNook_Vue_6-week_curriculum.md   full curriculum with every coding step
 ```
 
