@@ -3,9 +3,16 @@ import { ref, inject } from 'vue'
 import { useBookSearch } from '@/composables/useBookSearch'
 import { coverUrl } from '@/utils/cover'
 
+const emit = defineEmits(['added'])
+
 const query = ref('')
 const { results, isSearching, error, search } = useBookSearch()
 const { addBook, isOnShelf } = inject('shelf')
+
+function add(book) {
+  addBook(book)
+  emit('added', book)
+}
 </script>
 
 <template>
@@ -28,7 +35,7 @@ const { addBook, isOnShelf } = inject('shelf')
           <strong>{{ book.title }}</strong>
           <span class="muted">{{ book.author }}<template v-if="book.year"> · {{ book.year }}</template></span>
         </div>
-        <BaseButton :disabled="isOnShelf(book.id)" @click="addBook(book)">
+        <BaseButton :disabled="isOnShelf(book.id)" @click="add(book)">
           {{ isOnShelf(book.id) ? 'On your shelf' : 'Add to shelf' }}
         </BaseButton>
       </li>

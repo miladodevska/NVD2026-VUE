@@ -1,10 +1,10 @@
-# Vue 3 in 6 Weeks — BookNook Curriculum
+# Vue 3 in 5 Weeks — BookNook Curriculum
 
 Nov 21, 2026 · @Milica
 
 ## Course overview
 
-Over six classes of 90 minutes, you and the students live-code one app, **BookNook**, a personal reading list. Each week it picks up the concepts from that week's chapter. By week 6 it is a routed, Pinia-backed single-page app that searches the Open Library catalogue.
+Over five classes of 90 minutes, you and the students live-code one app, **BookNook**, a personal reading list. Each week it picks up the concepts from that week's chapter. By week 5 it is a routed, Pinia-backed single-page app that searches the Open Library catalogue.
 
 Every chapter has a natural place in this app, so no concept gets bolted on just to show it:
 
@@ -36,16 +36,15 @@ Each week below lists a **cut line**. If you run behind, move the remaining step
 
 ## Project roadmap
 
-Each class has a runnable BookNook checkpoint. Week 3 reorganizes the shelf around components and composables. Week 6 moves shared state to Pinia.
+Each class has a runnable BookNook checkpoint. Week 3 reorganizes the shelf around components and composables. Week 4 shares the shelf app-wide and splits the app into pages. Week 5 moves shared state to Pinia.
 
 | Week | Book chapters | What BookNook gains | Book exercises to borrow |
 | --- | --- | --- | --- |
 | 1 | Ch1 Starting Your First Vue Project | One-component reading list: add a book, mark it read, remove it | 1.01–1.12, Activity 1.01 |
 | 2 | Ch2 Working with Data | Search, status filter, stats, "mark all read", saving to localStorage, async seed data | 2.01–2.06, Activity 2.01 |
 | 3 | Ch4 Nesting Components + Ch5 The Composition API | Split the shelf into components using `<script setup>` and extract `useBooks()` and `useSearch()` | 4.01–4.05, 5.01–5.07, Activities 4.01 and 5.01 |
-| 4 | Ch6 Global Component Composition | Open Library search through an API plugin, global base components, a provided `shelf`, grid/list layout switcher | 6.01–6.03, Activity 6.01 |
-| 5 | Ch7 Routing | Shelf, Discover, Book detail (nested Overview/Notes tabs), 404 page, lazy routes | 7.01–7.05, Activity 7.01 |
-| 6 | Ch9 The State of Vue + Ch10 State Management | A module-level state demo, a Pinia shelf store, a Discover store and a route guard | 9.01–9.03, 10.01–10.03, Activities 9.01 and 10.01 |
+| 4 | Ch6 Global Component Composition + Ch7 Routing | Open Library search through an API plugin, global base components, a provided `shelf`, grid/list layout switcher; then Shelf, Discover, Book detail (nested Overview/Notes tabs), 404 page, lazy routes | 6.01–6.03, 7.01–7.05, Activities 6.01 and 7.01 |
+| 5 | Ch9 The State of Vue + Ch10 State Management | A module-level state demo, a Pinia shelf store, a Discover store and a route guard | 9.01–9.03, 10.01–10.03, Activities 9.01 and 10.01 |
 
 ## Setup and versions
 
@@ -53,7 +52,7 @@ The checkpoints use Vue 3.5 and Vite 8. The book's older examples may use differ
 
 What students will see that differs from the book:
 
-- Follow the Week 1 scaffold options below. Install Vue Router in Week 5 and Pinia in Week 6 so students see what each adds.
+- Follow the Week 1 scaffold options below. Install Vue Router in Week 4 and Pinia in Week 5 so students see what each adds.
 - The checkpoints include the Vue DevTools Vite plugin. The in-page panel is available for demos and debugging.
 - `defineModel()` (Vue 3.4+) is newer than the book. It is introduced in week 3 as a shortcut for component `v-model`.
 - Vue Router 5 also supports optional file-based routing. This course keeps the book's classic `routes` array.
@@ -74,7 +73,7 @@ What students will see that differs from the book:
 
 **Book material:** Ex 1.01 (first component), 1.02–1.03 (interpolation and directives), 1.04 (`v-model`), 1.05–1.07 (`v-for` over arrays and objects), 1.08–1.10 (methods), 1.11–1.12 (SCSS and CSS modules). Activity 1.01, a dynamic shopping list, is the closest match to this week's app.
 
-[Chapter 1 slides](Presentations/Chapter_1_Starting_Your_First_Vue_Project-1.pptx) — slides 7–8 introduce BookNook: the finished app with the 6-week roadmap, and where the books come from. Each Chapter 1 topic slide shows its live-code step in full, in the same order as the final `App.vue`. The exercise slides are left out.
+[Chapter 1 slides](Presentations/Chapter_1_Starting_Your_First_Vue_Project-1.pptx) — slides 7–8 introduce BookNook: the finished app with the course roadmap, and where the books come from. Each Chapter 1 topic slide shows its live-code step in full, in the same order as the final `App.vue`. The exercise slides are left out.
 
 ### Live-code steps
 
@@ -1223,19 +1222,38 @@ const { search, statusFilter, results } = useSearch(books)
 
 **Homework** — Rebuild `BookForm` and `BookFilters`, then try extracting `useLocalStorage(key, defaultValue)` from `useBooks`.
 
-**Watch out for** missing `.value` in script and editing a book directly inside a card. The composable keeps its state inside the function. Moving that state to module scope is the experiment in Week 6.
+**Watch out for** missing `.value` in script and editing a book directly inside a card. The composable keeps its state inside the function. Moving that state to module scope is the experiment in Week 5.
 
-## Week 4 — Global component composition (Ch6)
+## Week 4 — Global component composition and routing (Ch6 + Ch7)
 
-**Outcome:** a Discover panel searches Open Library through a custom API plugin. Shelf actions are provided app-wide instead of drilled through props, base components are registered globally, and a toggle switches cards between grid and list layouts.
+**Outcome:** BookNook gets a Discover search and becomes a multi-page app. A custom API plugin talks to Open Library, the shelf is provided app-wide instead of drilled through props, base components are registered globally, and a toggle switches cards between grid and list. The app then splits into My shelf (`/`), Discover (`/discover`), a Book detail page with nested Overview and Notes tabs (`/books/:id`, `/books/:id/notes`) and a 404 page.
 
-**Concepts:** mixins (and why composables replaced them), plugins (`install(app, options)`, `app.provide`, `app.config.globalProperties`), global registration with `app.component`, `provide` / `inject`, and dynamic components with `<component :is>`.
+**Concepts (Ch6):** mixins (and why composables replaced them), plugins (`install(app, options)`, `app.provide`, `app.config.globalProperties`), global registration with `app.component`, `provide` / `inject`, and dynamic components with `<component :is>`.
 
-**Book material:** Ex 6.01 (a debug mixin), 6.02 (an axios plugin using `provide`), 6.03 (dynamic components that swap between `Compressed`, `List` and `Rich` views). Activity 6.01 (a todo app with an axios plugin, provide/inject and slots) is the same pattern as this week's work.
+**Concepts (Ch7):** `createRouter` / `createWebHistory`, `<RouterView>` and `<RouterLink>` (with active-link styling), named routes, dynamic params with `props: true`, nested `children`, lazy-loaded routes, route `meta`, and navigation hooks (`afterEach` here, `beforeEnter` in week 5). Also programmatic navigation with `useRouter().push`.
+
+**Book material:** Ex 6.01 (a debug mixin), 6.02 (an axios plugin using `provide`), 6.03 (dynamic components that swap between `Compressed`, `List` and `Rich` views). Activity 6.01 (a todo app with an axios plugin, provide/inject and slots) is the same pattern as part 1. Ex 7.01 (install, `RouterView`), 7.02 (`RouterLink` navigation), 7.03 (params, `props: true`, query), 7.04 (`beforeEnter` guards, error route), 7.05 (nested routes). Activity 7.01 (a message app with nested list/editor routes, guards and lazy loading) is a strong homework option.
+
+```text
+main.js                 createApp · use(router) · use(api) · use(ui)
+└─ App.vue              creates useBooks(), provides 'shelf', renders the nav
+   └─ <RouterView>
+      ├─ /              ShelfView       BookForm, BookFilters, BookList → grid or row cards
+      ├─ /discover      DiscoverView    DiscoverPanel → inject('api') and inject('shelf')
+      ├─ /books/:id     BookDetailView
+      │                 └─ <RouterView>   BookOverview or BookNotes
+      └─ anything else  NotFoundView
+```
 
 ### Live-code steps
 
-#### Step 1 — Install axios and write the API plugin (\~8 min)
+Open `week-3/` as the starting point. The finished checkpoint is in `week-4/`.
+
+This class covers two chapters, so the times only work if you type the new ideas and paste the rest. Type steps 1, 6, 7, 11, 12, 15, 17 and 19. Paste the styles, the cover helper (step 4), both cards (steps 9–10) and the small views (steps 20–22) from the code blocks below. Don't copy the cards from `week-4/` yet: they already use `RouterLink`, which arrives in step 13. If you have two sessions, stop after step 11: the app runs, and part 2 starts from there.
+
+### Part 1: Global composition (Ch6)
+
+#### Step 1 — Install axios and write the API plugin (\~4 min)
 
 ```bash
 npm i axios
@@ -1258,7 +1276,7 @@ export default {
 }
 ```
 
-#### Step 2 — `BaseButton` and a plugin that registers base components globally (\~5 min)
+#### Step 2 — `BaseButton` and a plugin that registers base components globally (\~3 min)
 
 Create the button. Any attribute the parent sets (`type`, `disabled`, `@click`) falls through to the `<button>`, because it is the single root element.
 
@@ -1298,7 +1316,7 @@ export default {
 }
 ```
 
-#### Step 3 — Install both plugins in `main.js` (\~3 min)
+#### Step 3 — Install both plugins in `main.js` (\~1 min)
 
 Plugins must be installed before `mount`.
 
@@ -1319,7 +1337,7 @@ app.use(ui)
 app.mount('#app')
 ```
 
-#### Step 4 — A cover URL helper (\~2 min)
+#### Step 4 — A cover URL helper (\~1 min)
 
 `src/utils/cover.js`
 
@@ -1330,7 +1348,7 @@ export function coverUrl(coverId, size = 'M') {
 }
 ```
 
-#### Step 5 — Let the shelf say whether a book is already on it (\~5 min)
+#### Step 5 — Let the shelf say whether a book is already on it (\~2 min)
 
 In `src/composables/useBooks.js`, add `isOnShelf` above `addBook`, guard `addBook` against duplicates, and return `isOnShelf`:
 
@@ -1349,7 +1367,7 @@ In `src/composables/useBooks.js`, add `isOnShelf` above `addBook`, guard `addBoo
   return { books, isLoading, error, stats, allRead, isOnShelf, addBook, setStatus, removeBook }
 ```
 
-#### Step 6 — `useBookSearch()`: call Open Library through the injected client (\~10 min)
+#### Step 6 — `useBookSearch()`: call Open Library through the injected client (\~4 min)
 
 Create `src/composables/useBookSearch.js`. It maps Open Library's field names onto BookNook's book shape, so search results can go straight onto the shelf.
 
@@ -1399,9 +1417,9 @@ export function useBookSearch() {
 }
 ```
 
-#### Step 7 — `provide` the shelf from `App.vue` (\~5 min)
+#### Step 7 — `provide` the shelf from `App.vue` (\~3 min)
 
-`App.vue` now provides the shelf to every descendant, and renders the new Discover panel (step 8) under the list. `BookList` no longer needs `@update-status` or `@remove`, because the cards will call the shelf directly.
+`App.vue` now provides the shelf to every descendant, and renders the new Discover panel (step 8) under the list. In step 15 that panel moves to its own page. `BookList` no longer needs `@update-status` or `@remove`, because the cards will call the shelf directly.
 
 `src/App.vue`
 
@@ -1447,7 +1465,7 @@ provide('shelf', { books, isOnShelf, addBook, setStatus, removeBook })
 </template>
 ```
 
-#### Step 8 — `DiscoverPanel` (\~10 min)
+#### Step 8 — `DiscoverPanel` (\~3 min)
 
 Create `src/components/DiscoverPanel.vue`. It injects the shelf, so adding a result needs no events at all. `BaseButton` works without an import because the `ui` plugin registered it.
 
@@ -1527,7 +1545,7 @@ const { addBook, isOnShelf } = inject('shelf')
 </style>
 ```
 
-#### Step 9 — `BookCardGrid`: the old card, now injecting the shelf (\~5 min)
+#### Step 9 — `BookCardGrid`: the old card, now injecting the shelf (\~2 min)
 
 Delete `src/components/BookCard.vue` and create `src/components/BookCardGrid.vue`. It calls `setStatus` and `removeBook` from `inject('shelf')` instead of emitting, and shows the cover.
 
@@ -1596,7 +1614,7 @@ select {
 </style>
 ```
 
-#### Step 10 — `BookCardRow`: a compact layout (\~4 min)
+#### Step 10 — `BookCardRow`: a compact layout (\~1 min)
 
 `src/components/BookCardRow.vue`
 
@@ -1642,7 +1660,7 @@ const { setStatus, removeBook } = inject('shelf')
 </style>
 ```
 
-#### Step 11 — Switch layouts with `<component :is>` (\~6 min)
+#### Step 11 — Switch layouts with `<component :is>` (\~3 min)
 
 Replace `src/components/BookList.vue`. `layouts[layout]` picks the component object to render, and the toggle buttons change `layout`.
 
@@ -1696,23 +1714,9 @@ const layout = ref('grid')
 </style>
 ```
 
-**Cut line:** after step 8. Steps 9–11 can be homework: until then, keep `BookCard.vue` and the old `BookList.vue` and pass `@update-status="setStatus" @remove="removeBook"` to `BookList` in `App.vue`.
+### Part 2: Routing (Ch7)
 
-**Homework:** debounce the search by 300 ms with a `watch` on the query. Optionally, a `formatters` plugin that exposes `formatAuthors(list)`.
-
-**Watch out for:** calling `inject` outside `setup`; `app.use` placed after `app.mount`; covers that are blank images when a book has no `cover_i` (add `?default=false` to get a 404 instead); the whole class searching at once, since everyone shares one IP address.
-
-## Week 5 — Routing (Ch7)
-
-**Outcome:** BookNook becomes a multi-page SPA with My Shelf (`/`), Discover (`/discover`), a Book detail page with nested Overview and Notes tabs (`/books/:id`, `/books/:id/notes`), and a 404 page.
-
-**Concepts:** `createRouter` / `createWebHistory`, `<RouterView>` and `<RouterLink>` (with active-link styling), named routes, dynamic params with `props: true`, nested `children`, lazy-loaded routes, route `meta`, and navigation hooks (`afterEach` here, `beforeEnter` in week 6). Also programmatic navigation with `useRouter().push`.
-
-**Book material:** Ex 7.01 (install, `RouterView`), 7.02 (`RouterLink` navigation), 7.03 (params, `props: true`, query), 7.04 (`beforeEnter` guards, error route), 7.05 (nested routes). Activity 7.01 (a message app with nested list/editor routes, guards and lazy loading) is a strong homework option.
-
-### Live-code steps
-
-#### Step 1 — Install Vue Router and define the routes (\~10 min)
+#### Step 12 — Install Vue Router and define the routes (\~6 min)
 
 ```bash
 npm i vue-router
@@ -1761,7 +1765,7 @@ router.afterEach((to) => {
 })
 ```
 
-#### Step 2 — Install the router in `main.js` (\~2 min)
+#### Step 13 — Install the router in `main.js` (\~1 min)
 
 `src/main.js`
 
@@ -1782,7 +1786,7 @@ app.use(ui)
 app.mount('#app')
 ```
 
-#### Step 3 — Add `updateNotes` to `useBooks` (\~3 min)
+#### Step 14 — Add `updateNotes` to `useBooks` (\~1 min)
 
 In `src/composables/useBooks.js`, add this function above `removeBook`, and add `updateNotes` to the returned object:
 
@@ -1808,7 +1812,7 @@ In `src/composables/useBooks.js`, add this function above `removeBook`, and add 
   }
 ```
 
-#### Step 4 — `App.vue` becomes the layout (\~7 min)
+#### Step 15 — `App.vue` becomes the layout (\~3 min)
 
 Replace `App.vue`. It still owns the shelf and provides all of it, but the shelf UI moves into views. `<RouterView />` is where the current page renders; `.router-link-exact-active` highlights the current nav link.
 
@@ -1873,7 +1877,7 @@ nav a.router-link-exact-active {
 </style>
 ```
 
-#### Step 5 — `ShelfView` (\~5 min)
+#### Step 16 — `ShelfView` (\~2 min)
 
 Create `src/views/ShelfView.vue` with what used to be in `App.vue`'s template. Because the shelf is provided, the view can `inject` it.
 
@@ -1905,7 +1909,7 @@ const { search, statusFilter, results } = useSearch(books)
 </template>
 ```
 
-#### Step 6 — `DiscoverView` and programmatic navigation (\~6 min)
+#### Step 17 — `DiscoverView` and programmatic navigation (\~3 min)
 
 In `src/components/DiscoverPanel.vue`, declare an `added` event and emit it after adding a book. Everything below the imports in the script now reads as follows, and the button calls `add(book)`:
 
@@ -1947,7 +1951,7 @@ function openBook(book) {
 </template>
 ```
 
-#### Step 7 — Link each card to its book page (\~5 min)
+#### Step 18 — Link each card to its book page (\~2 min)
 
 In `BookCardGrid.vue`, replace the `<strong class="title">` with a `RouterLink`:
 
@@ -1974,9 +1978,9 @@ Add this rule to the scoped styles of both cards, above `.read .title`, so the l
 }
 ```
 
-#### Step 8 — `BookDetailView` with nested routes (\~10 min)
+#### Step 19 — `BookDetailView` with nested routes (\~5 min)
 
-Create `src/views/BookDetailView.vue`. It receives `id` as a prop (`props: true`), finds the book, and passes it to the child route through `<RouterView :book="book" />`. Unknown ids show a "not found" message for now; week 6 replaces this with a route guard.
+Create `src/views/BookDetailView.vue`. It receives `id` as a prop (`props: true`), finds the book, and passes it to the child route through `<RouterView :book="book" />`. Unknown ids show a "not found" message for now; week 5 replaces this with a route guard.
 
 `src/views/BookDetailView.vue`
 
@@ -2050,7 +2054,7 @@ const book = computed(() => books.value.find((book) => book.id === props.id))
 </style>
 ```
 
-#### Step 9 — `BookOverview` (\~4 min)
+#### Step 20 — `BookOverview` (\~2 min)
 
 Create `src/views/BookOverview.vue`. After removing a book it navigates back to the shelf.
 
@@ -2106,7 +2110,7 @@ dd {
 </style>
 ```
 
-#### Step 10 — `BookNotes` (\~4 min)
+#### Step 21 — `BookNotes` (\~2 min)
 
 Create `src/views/BookNotes.vue`. Every keystroke goes through `updateNotes`, and the deep watcher from week 2 saves it, so there's no save button.
 
@@ -2148,7 +2152,7 @@ textarea {
 </style>
 ```
 
-#### Step 11 — `NotFoundView` (\~2 min)
+#### Step 22 — `NotFoundView` (\~1 min)
 
 Create `src/views/NotFoundView.vue`. The catch-all route `/:pathMatch(.*)*` sends every unknown URL here.
 
@@ -2164,17 +2168,19 @@ Create `src/views/NotFoundView.vue`. The catch-all route `/:pathMatch(.*)*` send
 </template>
 ```
 
-**Cut line:** after step 8. Steps 9–11 can be homework, but the Overview, Notes and 404 routes show an error until their files exist.
+**Cut line:** after step 19. Steps 20–22 can be homework, but the Overview, Notes and 404 routes show an error until their files exist. If you are already behind at the halfway point, skip steps 10 and 11 too: after step 9, swap the `BookCard` import and tag in the old `BookList.vue` for `BookCardGrid`, and in step 18 edit only `BookCardGrid.vue`.
 
-**Homework:** try `/books/nope`. Ask students where the shelf lives. The Week 5 shelf is provided by the root component and is available to its descendants. In Week 6 the guard reads the Pinia store.
+**Homework:** debounce the search by 300 ms with a `watch` on the query. Try `/books/nope` and explain what renders and why. Optionally, write a `formatters` plugin that exposes `formatAuthors(list)`. Ask students where the shelf lives: the root component provides it, so only its descendants can reach it. In Week 5 a route guard needs it too, and the Pinia store makes that possible.
 
-**Watch out for:** route params always arrive as strings; typos in route names fail without an obvious error; history mode needs an SPA fallback on the production server (Vite dev handles it for you).
+**Watch out for (Ch6):** calling `inject` outside `setup`; `app.use` placed after `app.mount`; covers that are blank images when a book has no `cover_i` (add `?default=false` to get a 404 instead); the whole class searching at once, since everyone shares one IP address.
 
-## Week 6 — The state of Vue and state management with Pinia (Ch9 + Ch10)
+**Watch out for (Ch7):** route params always arrive as strings; typos in route names fail without an obvious error; history mode needs an SPA fallback on the production server (Vite dev handles it for you).
+
+## Week 5 — The state of Vue and state management with Pinia (Ch9 + Ch10)
 
 **Outcome:** the provide/inject wiring and the `useBooks` composable are replaced by one Pinia store. Every page, the router guard and Devtools all read the same shelf, and the class ends with a demo of the finished app.
 
-**Concepts (Ch9):** the three ways to share state that students have already used: a common ancestor with props and events (week 3), provide/inject (weeks 4–5), and a module-level `reactive` store. Then why a dedicated library helps: Devtools integration, structure, and use outside components.
+**Concepts (Ch9):** the three ways to share state that students have already used: a common ancestor with props and events (week 3), provide/inject (week 4), and a module-level `reactive` store. Then why a dedicated library helps: Devtools integration, structure, and use outside components.
 
 **Concepts (Ch10):** `createPinia`, `defineStore` with `state` / `getters` / `actions`, `storeToRefs`, `$subscribe`, `$reset`, the Pinia tab in Devtools, and using a store inside a router guard.
 
@@ -2539,7 +2545,7 @@ const shelf = useShelfStore()
 
 #### Step 7 — `BookDetailView` (\~3 min)
 
-The book comes from the `getById` getter. The "Book not found" section from week 5 is gone, because the guard in step 11 stops unknown ids before this page renders. Keep `v-if="book"`: right after a remove, the book is gone before the page navigates away.
+The book comes from the `getById` getter. The "Book not found" section from week 4 is gone, because the guard in step 11 stops unknown ids before this page renders. Keep `v-if="book"`: right after a remove, the book is gone before the page navigates away.
 
 `src/views/BookDetailView.vue`
 
@@ -2903,7 +2909,7 @@ router.afterEach((to) => {
 
 **Cut line:** after step 10. If time is short, show step 11 as finished code.
 
-**After the course:** suggested next chapters are Ch8 (animate the list with `<TransitionGroup>`), Ch11 (unit tests with Vitest), Ch12 (end-to-end tests with Cypress), and Ch13 (deploying BookNook, including the SPA fallback from week 5).
+**After the course:** suggested next chapters are Ch8 (animate the list with `<TransitionGroup>`), Ch11 (unit tests with Vitest), Ch12 (end-to-end tests with Cypress), and Ch13 (deploying BookNook, including the SPA fallback from week 4).
 
 **Watch out for:** destructuring a store without `storeToRefs` (the values stop updating); calling `useShelfStore()` at the top of `router/index.js` before Pinia is installed (call it inside the guard); the `this` keyword in arrow-function getters (use the `state` argument).
 
@@ -2921,11 +2927,11 @@ Every book has the same shape, whether it was typed in (week 1), seeded from `bo
   year: 1965,               // from the seed file or Open Library
   coverId: 11481354,        // Open Library cover_i, or null
   status: 'read',           // 'want' | 'reading' | 'read'
-  notes: '',                // added in week 5
+  notes: '',                // added in week 4
 }
 ```
 
-### Final file structure (end of week 6)
+### Final file structure (end of week 5)
 
 ```
 src/
@@ -2956,7 +2962,7 @@ public/books.json          seed data (week 2)
 
 - Reading goal for the year ("12 books in 2027") as a Pinia getter with a progress ring.
 - Drag to reorder the "Reading" list.
-- Dark mode: a `theme` value provided from `App.vue` (week 4) or kept in a small Pinia store (week 6).
+- Dark mode: a `theme` value provided from `App.vue` (week 4) or kept in a small Pinia store (week 5).
 - Export and import the shelf as a JSON file.
 - Pagination on Discover with Open Library's `page` parameter.
 - A `/stats` page, lazy-loaded, that charts books read per year.

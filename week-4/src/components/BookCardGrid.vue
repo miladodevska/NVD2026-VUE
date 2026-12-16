@@ -18,7 +18,9 @@ const { setStatus, removeBook } = inject('shelf')
   <BaseCard :class="{ read: book.status === 'read' }">
     <template #header>
       <img v-if="book.coverId" class="cover" :src="coverUrl(book.coverId)" alt="" />
-      <strong class="title">{{ book.title }}</strong>
+      <RouterLink class="title" :to="{ name: 'book', params: { id: book.id } }">
+        {{ book.title }}
+      </RouterLink>
       <span v-if="book.year" class="muted"> ({{ book.year }})</span>
     </template>
 
@@ -51,6 +53,11 @@ select {
   height: 180px;
   object-fit: contain;
   margin-bottom: 0.5rem;
+}
+
+.title {
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .read .title {

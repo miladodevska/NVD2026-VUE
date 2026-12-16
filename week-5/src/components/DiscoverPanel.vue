@@ -1,16 +1,18 @@
 <script setup>
-import { ref, inject } from 'vue'
+import { storeToRefs } from 'pinia'
 import { useBookSearch } from '@/composables/useBookSearch'
+import { useShelfStore } from '@/stores/shelf'
+import { useDiscoverStore } from '@/stores/discover'
 import { coverUrl } from '@/utils/cover'
 
 const emit = defineEmits(['added'])
 
-const query = ref('')
-const { results, isSearching, error, search } = useBookSearch()
-const { addBook, isOnShelf } = inject('shelf')
+const shelf = useShelfStore()
+const { query, results } = storeToRefs(useDiscoverStore())
+const { isSearching, error, search } = useBookSearch(results)
 
 function add(book) {
-  addBook(book)
+  shelf.add(book)
   emit('added', book)
 }
 </script>
@@ -35,8 +37,8 @@ function add(book) {
           <strong>{{ book.title }}</strong>
           <span class="muted">{{ book.author }}<template v-if="book.year"> · {{ book.year }}</template></span>
         </div>
-        <BaseButton :disabled="isOnShelf(book.id)" @click="add(book)">
-          {{ isOnShelf(book.id) ? 'On your shelf' : 'Add to shelf' }}
+        <BaseButton :disabled="shelf.isOnShelf(book.id)" @click="add(book)">
+          {{ shelf.isOnShelf(book.id) ? 'On your shelf' : 'Add to shelf' }}
         </BaseButton>
       </li>
     </ul>

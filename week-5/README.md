@@ -1,6 +1,6 @@
 # BookNook — end of week 5
 
-Week 5: Routing (Ch7). This folder holds the finished code for week 5 of the *Vue 3 in 6 Weeks — BookNook* curriculum. Students who missed the class can start week 6 from here.
+Week 5: The state of Vue and Pinia (Ch9 + Ch10). This folder holds the finished code for week 5 of the *Vue 3 in 5 Weeks — BookNook* curriculum. This is the final app.
 
 ## Run it
 

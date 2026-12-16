@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import ShelfView from '@/views/ShelfView.vue'
-import { useShelfStore } from '@/stores/shelf'
 
 const routes = [
   { path: '/', name: 'shelf', component: ShelfView, meta: { title: 'My shelf' } },
@@ -14,8 +13,6 @@ const routes = [
     path: '/books/:id',
     component: () => import('@/views/BookDetailView.vue'),
     props: true,
-    // The guard reads the shared Pinia shelf before rendering the detail route.
-    beforeEnter: (to) => (useShelfStore().getById(to.params.id) ? true : '/not-found'),
     children: [
       { path: '', name: 'book', component: () => import('@/views/BookOverview.vue') },
       { path: 'notes', name: 'book-notes', component: () => import('@/views/BookNotes.vue') },

@@ -1,6 +1,6 @@
 # BookNook — end of week 2
 
-Week 2: Working with data (Ch2). This folder holds the finished code for week 2 of the *Vue 3 in 6 Weeks — BookNook* curriculum. Students who missed the class can start week 3 from here.
+Week 2: Working with data (Ch2). This folder holds the finished code for week 2 of the *Vue 3 in 5 Weeks — BookNook* curriculum. Students who missed the class can start week 3 from here.
 
 ## Run it
 

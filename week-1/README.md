@@ -1,6 +1,6 @@
 # BookNook — end of week 1
 
-Week 1: Your first Vue project (Ch1). This folder holds the finished code for week 1 of the *Vue 3 in 6 Weeks — BookNook* curriculum. Students who missed the class can start week 2 from here.
+Week 1: Your first Vue project (Ch1). This folder holds the finished code for week 1 of the *Vue 3 in 5 Weeks — BookNook* curriculum. Students who missed the class can start week 2 from here.
 
 ## Run it
 

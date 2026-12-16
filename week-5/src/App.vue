@@ -1,12 +1,13 @@
 <script setup>
-import { provide } from 'vue'
-import { useBooks } from './composables/useBooks'
+import { onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useShelfStore } from './stores/shelf'
 
 const appName = 'BookNook'
-const shelf = useBooks()
-const { stats } = shelf
+const shelf = useShelfStore()
+const { stats } = storeToRefs(shelf)
 
-provide('shelf', shelf)
+onMounted(() => shelf.loadSeed())
 </script>
 
 <template>

@@ -38,6 +38,11 @@ export function useBooks() {
     if (book) book.status = status
   }
 
+  function updateNotes(id, notes) {
+    const book = books.value.find((book) => book.id === id)
+    if (book) book.notes = notes
+  }
+
   function removeBook(id) {
     books.value = books.value.filter((book) => book.id !== id)
   }
@@ -64,5 +69,16 @@ export function useBooks() {
   watch(books, (value) => localStorage.setItem('booknook', JSON.stringify(value)), { deep: true })
   onMounted(load)
 
-  return { books, isLoading, error, stats, allRead, isOnShelf, addBook, setStatus, removeBook }
+  return {
+    books,
+    isLoading,
+    error,
+    stats,
+    allRead,
+    isOnShelf,
+    addBook,
+    setStatus,
+    updateNotes,
+    removeBook,
+  }
 }
