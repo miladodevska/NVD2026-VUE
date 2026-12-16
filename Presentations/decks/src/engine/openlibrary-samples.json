@@ -1,0 +1,38 @@
+{
+  "dune": [
+    {"key": "/works/OL893414W", "title": "Dune", "author_name": ["Frank Herbert"], "first_publish_year": 1965, "cover_i": 11481354},
+    {"key": "/works/OL893461W", "title": "Dune Messiah", "author_name": ["Frank Herbert"], "first_publish_year": 1969, "cover_i": 980253},
+    {"key": "/works/OL893516W", "title": "Children of Dune", "author_name": ["Frank Herbert"], "first_publish_year": 1976, "cover_i": 6976407},
+    {"key": "/works/OL893502W", "title": "Heretics of Dune", "author_name": ["Frank Herbert"], "first_publish_year": 1984, "cover_i": 284530},
+    {"key": "/works/OL893515W", "title": "God Emperor of Dune", "author_name": ["Frank Herbert"], "first_publish_year": 1981, "cover_i": 6711531},
+    {"key": "/works/OL893508W", "title": "Chapterhouse Dune", "author_name": ["Frank Herbert"], "first_publish_year": 1985, "cover_i": 5536140},
+    {"key": "/works/OL893444W", "title": "Dune, Dune Messiah, Children of Dune", "author_name": ["Frank Herbert"], "first_publish_year": 1969, "cover_i": 379932},
+    {"key": "/works/OL19618275W", "title": "Dune", "author_name": ["Brian Herbert", "Kevin J. Anderson"], "first_publish_year": 2001, "cover_i": 372916},
+    {"key": "/works/OL14961045W", "title": "Sandworms of Dune", "author_name": ["Kevin J. Anderson", "Brian Herbert"], "first_publish_year": 1994, "cover_i": 524596},
+    {"key": "/works/OL264729W", "title": "Go Ask Alice", "author_name": ["Beatrice Sparks"], "first_publish_year": 1971, "cover_i": 8749018}
+  ],
+  "leguin": [
+    {"key": "/works/OL59798W", "title": "A Wizard of Earthsea", "author_name": ["Ursula K. Le Guin"], "first_publish_year": 1968, "cover_i": 13617691},
+    {"key": "/works/OL59800W", "title": "The Left Hand of Darkness", "author_name": ["Ursula K. Le Guin"], "first_publish_year": 1969, "cover_i": 10618463},
+    {"key": "/works/OL59863W", "title": "The Dispossessed", "author_name": ["Ursula K. Le Guin"], "first_publish_year": 1974, "cover_i": 6979680},
+    {"key": "/works/OL59801W", "title": "The Tombs of Atuan", "author_name": ["Ursula K. Le Guin"], "first_publish_year": 1971, "cover_i": 6633403},
+    {"key": "/works/OL59858W", "title": "The Lathe of Heaven", "author_name": ["Ursula K. Le Guin"], "first_publish_year": 1971, "cover_i": 26458},
+    {"key": "/works/OL59855W", "title": "The Farthest Shore", "author_name": ["Ursula K. Le Guin"], "first_publish_year": 1972, "cover_i": 6498990},
+    {"key": "/works/OL15056584W", "title": "The ones who walk away from Omelas", "author_name": ["Ursula K. Le Guin"], "first_publish_year": 1973, "cover_i": 3993167},
+    {"key": "/works/OL59812W", "title": "Tales from Earthsea", "author_name": ["Ursula K. Le Guin"], "first_publish_year": 2001, "cover_i": 4636848},
+    {"key": "/works/OL15056578W", "title": "Tehanu (The Earthsea Cycle, Book 4)", "author_name": ["Ursula K. Le Guin"], "first_publish_year": 1990, "cover_i": 3347790},
+    {"key": "/works/OL59806W", "title": "The Other Wind", "author_name": ["Ursula K. Le Guin"], "first_publish_year": 2001, "cover_i": 890630}
+  ],
+  "1984": [
+    {"key": "/works/OL1168083W", "title": "1984", "author_name": ["George Orwell"], "first_publish_year": 1949, "cover_i": 9267242},
+    {"key": "/works/OL1167981W", "title": "Animal Farm / Nineteen Eighty-Four", "author_name": ["George Orwell", "G Orwell"], "first_publish_year": 1949, "cover_i": 10524365},
+    {"key": "/works/OL11326416W", "title": "1984 (adaptation)", "author_name": ["Michael Dean", "George Orwell"], "first_publish_year": 2003, "cover_i": 8745958},
+    {"key": "/works/OL14905934W", "title": "SparkNotes for 1984 by George Orwell", "author_name": ["Spark Publishing", "SparkNotes"], "first_publish_year": 2003, "cover_i": 853463},
+    {"key": "/works/OL1386730W", "title": "1985", "author_name": ["Anthony Burgess", "Anthony Burgess"], "first_publish_year": 1978, "cover_i": 6640240},
+    {"key": "/works/OL1168186W", "title": "George Orwell's 1984", "author_name": ["Robert Owens"], "first_publish_year": 1963, "cover_i": 15426399},
+    {"key": "/works/OL51063W", "title": "Brionne", "author_name": ["Louis L'Amour", "Louis L'amour"], "first_publish_year": 1796, "cover_i": 5298687},
+    {"key": "/works/OL23745689W", "title": "1984", "author_name": ["Fido Nesti"], "first_publish_year": 1984, "cover_i": 10502178},
+    {"key": "/works/OL15140593W", "title": "George Orwell's 1984", "author_name": ["Ralph A. Ranald"], "first_publish_year": 1965, "cover_i": 6504344},
+    {"key": "/works/OL1931487W", "title": "George Washington's Breakfast", "author_name": ["Jean Fritz"], "first_publish_year": 1969, "cover_i": 446320}
+  ]
+}

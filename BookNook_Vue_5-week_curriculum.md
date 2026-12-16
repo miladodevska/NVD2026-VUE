@@ -1226,6 +1226,8 @@ const { search, statusFilter, results } = useSearch(books)
 
 ## Week 4 — Global component composition and routing (Ch6 + Ch7)
 
+[Chapter 6 + 7 slides](Presentations/Chapter_6_7_Global_Composition_and_Routing.html) — open the file in a browser. Use the arrow keys or Space to move, `F` for full screen and `O` for the list of slides.
+
 **Outcome:** BookNook gets a Discover search and becomes a multi-page app. A custom API plugin talks to Open Library, the shelf is provided app-wide instead of drilled through props, base components are registered globally, and a toggle switches cards between grid and list. The app then splits into My shelf (`/`), Discover (`/discover`), a Book detail page with nested Overview and Notes tabs (`/books/:id`, `/books/:id/notes`) and a 404 page.
 
 **Concepts (Ch6):** mixins (and why composables replaced them), plugins (`install(app, options)`, `app.provide`, `app.config.globalProperties`), global registration with `app.component`, `provide` / `inject`, and dynamic components with `<component :is>`.
@@ -2177,6 +2179,8 @@ Create `src/views/NotFoundView.vue`. The catch-all route `/:pathMatch(.*)*` send
 **Watch out for (Ch7):** route params always arrive as strings; typos in route names fail without an obvious error; history mode needs an SPA fallback on the production server (Vite dev handles it for you).
 
 ## Week 5 — The state of Vue and state management with Pinia (Ch9 + Ch10)
+
+[Chapter 9 + 10 slides](Presentations/Chapter_9_10_State_of_Vue_and_Pinia.html) — open the file in a browser. The keys are the same as in week 4.
 
 **Outcome:** the provide/inject wiring and the `useBooks` composable are replaced by one Pinia store. Every page, the router guard and Devtools all read the same shelf, and the class ends with a demo of the finished app.
 

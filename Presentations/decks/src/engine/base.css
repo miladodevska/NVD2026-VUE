@@ -1,0 +1,126 @@
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --green: #42b883;
+  --blue: #5aa2ff;
+  --coral: #ff7f63;
+  --yellow: #ffd02f;
+  --mono: 'JetBrains Mono Variable', Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.6, 0, 0.1, 1);
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.deck {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  font-family: 'Gabarito Variable', system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.deck *,
+.deck *::before,
+.deck *::after {
+  box-sizing: border-box;
+}
+
+/* ---- pieces every stage shares ---- */
+.s-btn {
+  font: 700 30px/1 'Gabarito Variable', sans-serif;
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+  border-radius: 14px;
+  padding: 20px 28px 21px;
+  cursor: pointer;
+  transition: transform 0.2s var(--spring), background 0.2s;
+}
+.s-btn:hover {
+  transform: scale(1.04);
+}
+.s-btn:active {
+  transform: scale(0.96);
+}
+.s-btn.light {
+  background: #fff;
+  color: var(--ink);
+}
+.s-btn.code {
+  font: 600 25px/1 var(--mono);
+  padding: 21px 24px;
+}
+.s-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+.deck :focus-visible {
+  outline: 5px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #000;
+}
+
+.s-tabs {
+  display: inline-flex;
+  background: rgb(0 0 0 / 0.14);
+  border-radius: 16px;
+  padding: 6px;
+  gap: 4px;
+}
+.s-tabs button {
+  font: 700 27px/1 'Gabarito Variable', sans-serif;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  padding: 16px 22px 17px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.s-tabs button.on {
+  background: var(--ink);
+  color: #fff;
+}
+
+.s-mono {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 26px;
+}
+.s-card {
+  background: #fff;
+  border-radius: 18px;
+}
+.s-dark {
+  background: #1f1f1f;
+  color: #d4d4d4;
+  border-radius: 18px;
+  font: 500 24px/1.5 var(--mono);
+}
+/* VS Code Dark+ token colours, for small hand-set panels */
+.t-key { color: #9cdcfe; }
+.t-str { color: #ce9178; }
+.t-num { color: #b5cea8; }
+.t-fn { color: #dcdcaa; }
+.t-kw { color: #c586c0; }
+.t-dim { color: #808080; }
+
+@media (prefers-reduced-motion: reduce) {
+  .deck *,
+  .deck *::before,
+  .deck *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
