@@ -43,7 +43,7 @@ watch(() => props.step, (s, old) => old !== undefined && s === 2 && setTimeout((
 }
 .slot {
   display: inline-block;
-  color: #000;
+  color: var(--ink);
   width: 250px;
   text-align: center;
   background: #fff;

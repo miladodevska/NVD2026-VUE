@@ -83,7 +83,7 @@ function toggle() {
   right: 64px;
   top: 418px;
   height: 410px;
-  background: #000;
+  background: var(--ink);
   color: #fff;
   border-radius: 26px;
   padding: 30px;
@@ -126,7 +126,7 @@ function toggle() {
 }
 .provided .parts button {
   background: #fff;
-  color: #000;
+  color: var(--ink);
   cursor: pointer;
 }
 .parts button:not(:disabled):hover {

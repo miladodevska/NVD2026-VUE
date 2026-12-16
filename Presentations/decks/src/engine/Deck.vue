@@ -116,17 +116,19 @@ watch(index, () => {
     <div class="field" :style="fieldStyle"></div>
 
     <main class="stage" :style="{ transform: `translate(${box.x}px, ${box.y}px) scale(${box.scale})` }">
-      <Editor :code="code" :spot="spot" :split="split || 1120" :top="slide.top ?? 250" :fs="slide.fs ?? 22" />
+      <Editor :code="code" :spot="spot" :split="split || 1120" />
 
-      <Transition name="title" mode="out-in">
-        <h1 v-if="slide.title" :key="slide.id" :class="{ wide: !slide.code }">{{ slide.title }}</h1>
-      </Transition>
+      <header class="head" :class="{ wide: !slide.code, open: slide.opener, solo: slide.code && !code }">
+        <Transition name="title" mode="out-in">
+          <h1 v-if="slide.title" :key="slide.id">{{ slide.title }}</h1>
+        </Transition>
+        <Transition name="say" mode="out-in">
+          <p v-if="caption" :key="caption" class="say">{{ caption }}</p>
+        </Transition>
+      </header>
 
       <Transition name="swap" mode="out-in">
         <section :key="slide.id" class="right" :style="{ left: `${split}px`, width: `${1920 - split}px` }">
-          <Transition name="say" mode="out-in">
-            <p v-if="caption" :key="caption" class="say" :class="{ wide: !slide.code }">{{ caption }}</p>
-          </Transition>
           <component :is="slide.stage" v-bind="slide.props" :step="step" />
         </section>
       </Transition>
@@ -160,22 +162,30 @@ watch(index, () => {
   height: 1080px;
   transform-origin: 0 0;
 }
-h1 {
+/* left column on code slides: title, then the sentence that goes with this step */
+.head {
   position: absolute;
   left: 64px;
-  top: 56px;
-  width: 1000px;
-  margin: 0;
-  font-weight: 800;
-  font-size: 70px;
-  line-height: 1.02;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  top: 58px;
+  width: 990px;
   z-index: 2;
 }
-h1.wide {
-  width: 1780px;
-  font-size: 84px;
+h1 {
+  margin: 0;
+  font: 500 68px/1.06 var(--serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.wide h1 {
+  font-size: 76px;
+  max-width: 1700px;
+}
+.open h1 {
+  font-size: 96px;
+}
+.head.wide {
+  width: 1792px;
 }
 .right {
   position: absolute;
@@ -183,26 +193,28 @@ h1.wide {
   height: 1080px;
 }
 .say {
-  position: absolute;
-  left: 64px;
-  right: 64px;
-  top: 60px;
-  margin: 0;
-  font-size: 37px;
-  line-height: 1.22;
-  font-weight: 600;
+  margin: 22px 0 0;
+  font-size: 33px;
+  line-height: 1.36;
+  font-weight: 500;
+  color: var(--muted);
+  max-width: 960px;
   text-wrap: pretty;
-  z-index: 2;
 }
-.say.wide {
-  top: 170px;
-  right: auto;
-  max-width: 1500px;
+.solo .say {
+  margin-top: 48px;
+  font-size: 46px;
+  line-height: 1.3;
+  color: var(--ink);
+  max-width: 900px;
+}
+.wide .say {
+  max-width: 1400px;
 }
 .veil {
   position: absolute;
   inset: -600px;
-  background: rgb(255 255 255 / 0.94);
+  background: rgb(255 255 255 / 0.96);
   z-index: 8;
 }
 .arrows {
@@ -221,13 +233,13 @@ h1.wide {
   height: 52px;
   border: 0;
   border-radius: 50%;
-  background: rgb(0 0 0 / 0.1);
+  background: rgb(27 33 48 / 0.06);
   cursor: pointer;
   padding: 13px;
   transition: background 0.2s;
 }
 .arrows button:hover:not(:disabled) {
-  background: rgb(0 0 0 / 0.24);
+  background: rgb(27 33 48 / 0.14);
 }
 .arrows button:disabled {
   opacity: 0.3;
@@ -236,8 +248,8 @@ h1.wide {
 .arrows svg {
   display: block;
   fill: none;
-  stroke: #000;
-  stroke-width: 3;
+  stroke: var(--ink);
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

@@ -84,13 +84,13 @@ nav b {
 nav button {
   border: 0;
   background: #eee;
-  font: 700 28px/1 'Gabarito Variable', sans-serif;
+  font: 700 28px/1 var(--sans);
   padding: 18px 24px;
   border-radius: 12px;
   cursor: pointer;
 }
 nav .on {
-  background: #000;
+  background: var(--ink);
   color: #fff;
 }
 .row {
@@ -109,7 +109,7 @@ nav .on {
   width: 70px;
   height: 70px;
   border: 10px solid #ddd;
-  border-top-color: #000;
+  border-top-color: var(--ink);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }

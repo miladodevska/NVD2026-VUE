@@ -68,7 +68,7 @@ onBeforeUnmount(() => app?.unmount())
   border-radius: 16px;
 }
 .line .m {
-  background: #000;
+  background: var(--ink);
   color: #fff;
 }
 .o-move {

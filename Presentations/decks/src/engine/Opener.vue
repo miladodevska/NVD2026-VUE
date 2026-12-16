@@ -47,9 +47,10 @@ button:hover :deep(svg) {
   transform: scale(1.05);
 }
 strong {
-  font-size: 44px;
-  line-height: 1.1;
-  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   margin-top: 34px;
 }
 strong.code {
@@ -57,10 +58,11 @@ strong.code {
   letter-spacing: -0.04em;
 }
 span {
-  font-size: 32px;
-  line-height: 1.25;
+  font-size: 30px;
+  line-height: 1.35;
   font-weight: 500;
-  margin-top: 10px;
+  color: var(--muted);
+  margin-top: 12px;
   text-wrap: balance;
 }
 </style>

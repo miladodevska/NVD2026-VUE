@@ -48,7 +48,7 @@ export default function snippets(root, defsFile) {
         let rows = text.replace(/\n$/, '').split('\n').map((t, i) => ({ n: i + 1, t }))
         if (def.strip) rows = rows.map((r) => ({ ...r, t: r.t.replace(/ \/\/ .*$/, '') }))
         if (def.edit) rows = def.edit(rows)
-        rows = wrap(rows, def.cols ?? 66)
+        rows = wrap(rows, 54)
         const shown = def.path ?? def.file.replace(/^week-\d\//, '')
         const lang = LANGS[path.extname(shown)]
         // colour the whole file, then keep the wanted lines: the grammar needs the context

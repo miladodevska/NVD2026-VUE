@@ -10,9 +10,9 @@ const props = defineProps({
   code: { type: Object, default: null }, // { snip, focus: [from, to], term }
   spot: { type: Array, default: null },
   split: { type: Number, required: true },
-  top: { type: Number, required: true },
-  fs: { type: Number, required: true },
 })
+const fs = 26
+const ROWS = 10
 
 const keep = ref(props.code)
 watch(() => props.code, (c) => c && (keep.value = c))
@@ -36,7 +36,7 @@ watch(
   { immediate: true },
 )
 
-const lh = computed(() => Math.round(props.fs * 1.42))
+const lh = computed(() => Math.round(fs * 1.42))
 const focus = computed(() => props.spot ?? keep.value?.focus ?? null)
 const rowOf = (n, end) => {
   const rows = snip.value.rows
@@ -52,11 +52,24 @@ const veil = computed(() => {
   return { top: a * lh.value, bottom: b * lh.value }
 })
 const total = computed(() => (snip.value?.rows.length ?? 0) * lh.value)
+// only a window of the file is visible; it scrolls so the lines being discussed sit in view
+const view = computed(() => {
+  const n = snip.value?.rows.length ?? 0
+  const count = Math.min(n, ROWS)
+  let start = 0
+  if (veil.value && n > ROWS) {
+    const a = veil.value.top / lh.value
+    const b = veil.value.bottom / lh.value
+    start = b - a >= ROWS ? a : Math.round(a - (ROWS - (b - a)) / 2)
+    start = Math.max(0, Math.min(n - ROWS, start))
+  }
+  return { start, count }
+})
 const name = (p) => p.split('/').pop()
 </script>
 
 <template>
-  <div class="win" :class="{ hidden: !code }" :style="{ width: `${split - 112}px`, top: `${top}px`, height: `${980 - top}px` }" aria-label="Code editor">
+  <div class="win" :class="{ hidden: !code }" :style="{ width: `${split - 128}px` }" aria-label="Code editor">
     <header class="bar">
       <i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
       <span class="search">
@@ -88,7 +101,8 @@ const name = (p) => p.split('/').pop()
       </template>
     </div>
 
-    <div class="code" :style="{ fontSize: `${fs}px`, lineHeight: `${lh}px` }">
+    <div class="code" :style="{ fontSize: `${fs}px`, lineHeight: `${lh}px`, height: `${view.count * lh + 16}px` }">
+      <div class="scroll" :style="{ transform: `translateY(${-view.start * lh}px)` }">
       <div v-if="snip" class="gutter">
         <span v-for="(r, i) in snip.rows" :key="i" :class="{ lit: veil && i * lh >= veil.top && i * lh < veil.bottom }">{{ r.n }}</span>
       </div>
@@ -102,6 +116,7 @@ const name = (p) => p.split('/').pop()
         <i class="veil" :style="{ top: 0, height: `${veil.top}px` }"></i>
         <i class="veil" :style="{ top: `${veil.bottom}px`, height: `${Math.max(0, total - veil.bottom)}px` }"></i>
       </template>
+      </div>
     </div>
 
     <Transition name="term">
@@ -139,28 +154,29 @@ const name = (p) => p.split('/').pop()
 .win {
   position: absolute;
   left: 64px;
+  bottom: 104px;
   display: grid;
-  grid-template: 44px 46px 32px 1fr auto 32px / 56px 1fr;
+  grid-template: 40px 42px 30px auto auto 30px / 52px 1fr;
   background: #1f1f1f;
   color: #ccc;
   border-radius: 14px;
   overflow: hidden;
   font: 400 17px/1 -apple-system, 'Segoe UI', system-ui, sans-serif;
-  box-shadow: 0 30px 70px -18px rgb(0 0 0 / 0.5), 0 0 0 1px #000;
+  box-shadow: 0 40px 80px -30px rgb(27 33 48 / 0.55), 0 0 0 1px rgb(0 0 0 / 0.6);
   transition:
     transform 0.8s var(--ease),
     opacity 0.5s,
-    width 0.8s var(--ease),
-    top 0.8s var(--ease),
-    height 0.8s var(--ease);
+    width 0.8s var(--ease);
   z-index: 3;
 }
 .win.hidden {
-  transform: translateX(-1250px);
+  transform: translateY(60px);
+  opacity: 0;
   visibility: hidden;
   transition:
-    transform 0.7s var(--ease),
-    visibility 0s 0.7s;
+    transform 0.5s var(--ease),
+    opacity 0.3s,
+    visibility 0s 0.5s;
 }
 svg {
   fill: none;
@@ -281,13 +297,18 @@ svg {
 .code {
   grid-column: 2;
   position: relative;
+  transition: height 0.5s var(--ease);
   font-family: var(--mono);
   font-variant-ligatures: none;
   overflow: hidden;
-  padding-top: 4px;
-  display: flex;
   min-height: 0;
   color: #d4d4d4;
+}
+.scroll {
+  position: relative;
+  display: flex;
+  padding-top: 8px;
+  transition: transform 0.7s var(--ease);
 }
 .gutter {
   width: 66px;
@@ -323,7 +344,7 @@ svg {
   position: absolute;
   left: 0;
   right: 0;
-  margin-top: 4px;
+  margin-top: 8px;
   background: #1f1f1f;
   opacity: 0.64;
   transition:

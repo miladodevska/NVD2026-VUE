@@ -66,7 +66,7 @@ watch(() => props.step, (s) => {
 .box i {
   width: 66px;
   height: 66px;
-  border: 8px solid #000;
+  border: 8px solid var(--ink);
   border-radius: 16px;
   position: relative;
   transition: background 0.2s;
@@ -85,7 +85,7 @@ watch(() => props.step, (s) => {
   transition: scale 0.25s var(--spring);
 }
 .box input:checked + i {
-  background: #000;
+  background: var(--ink);
 }
 .box input:checked + i::after {
   scale: 1;
@@ -107,7 +107,7 @@ watch(() => props.step, (s) => {
   top: 0;
   height: 240px;
   fill: none;
-  stroke: #000;
+  stroke: var(--ink);
   stroke-width: 11;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -131,7 +131,7 @@ watch(() => props.step, (s) => {
   right: 64px;
   top: 628px;
   height: 300px;
-  background: #000;
+  background: var(--ink);
   color: #fff;
   border-radius: 22px;
   padding: 26px 34px;

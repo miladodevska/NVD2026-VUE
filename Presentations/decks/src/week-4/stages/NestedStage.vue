@@ -97,7 +97,7 @@ watch(() => props.step, (s) => {
 }
 .app {
   inset: 0;
-  background: #000;
+  background: var(--ink);
   color: #fff;
   padding: 24px 28px;
 }
@@ -140,8 +140,8 @@ watch(() => props.step, (s) => {
   color: #777;
 }
 .t .on {
-  color: #000;
-  border-bottom: 5px solid #000;
+  color: var(--ink);
+  border-bottom: 5px solid var(--ink);
 }
 .inner {
   left: 198px;
@@ -185,7 +185,7 @@ input {
   appearance: none;
   height: 14px;
   border-radius: 7px;
-  background: rgb(0 0 0 / 0.2);
+  background: rgb(27 33 48 / 0.2);
   cursor: grab;
 }
 input::-webkit-slider-thumb {
@@ -193,13 +193,13 @@ input::-webkit-slider-thumb {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: #000;
+  background: var(--ink);
 }
 input::-moz-range-thumb {
   width: 46px;
   height: 46px;
   border: 0;
   border-radius: 50%;
-  background: #000;
+  background: var(--ink);
 }
 </style>

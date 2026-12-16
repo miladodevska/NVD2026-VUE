@@ -109,7 +109,7 @@ em {
   border: 0;
   font: 600 24px/1 var(--mono);
   background: #fff;
-  color: #000;
+  color: var(--ink);
   border-radius: 8px;
   padding: 8px 12px;
   cursor: pointer;
@@ -162,7 +162,7 @@ em {
   color: #999;
 }
 .book .in {
-  color: #000;
+  color: var(--ink);
 }
 .s-tabs {
   position: absolute;

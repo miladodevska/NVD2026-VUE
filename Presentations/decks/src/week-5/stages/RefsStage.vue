@@ -73,7 +73,7 @@ svg {
   width: 800px;
   height: 200px;
   fill: none;
-  stroke: #000;
+  stroke: var(--ink);
   stroke-width: 11;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -84,7 +84,7 @@ svg {
   right: 64px;
   top: 680px;
   height: 130px;
-  background: #000;
+  background: var(--ink);
   border-radius: 20px;
   display: flex;
   align-items: center;

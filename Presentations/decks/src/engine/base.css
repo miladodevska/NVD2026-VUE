@@ -1,10 +1,19 @@
 :root {
-  --ink: #000;
+  --ink: #1b2130;
+  --muted: #576072;
   --paper: #fff;
-  --green: #42b883;
-  --blue: #5aa2ff;
-  --coral: #ff7f63;
-  --yellow: #ffd02f;
+  --line: #e2e5ec;
+  /* chapter fields are soft tints; the -ink versions are for type and marks */
+  --green: #e9f5ef;
+  --blue: #ebf0fb;
+  --coral: #fbeeee;
+  --yellow: #fbf4dc;
+  --green-ink: #22845a;
+  --blue-ink: #3557c9;
+  --coral-ink: #c0435c;
+  --yellow-ink: #c48d00;
+  --sans: 'Manrope Variable', system-ui, sans-serif;
+  --serif: 'Newsreader Variable', Georgia, serif;
   --mono: 'JetBrains Mono Variable', Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.6, 0, 0.1, 1);
   --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
@@ -22,8 +31,10 @@ body {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  font-family: 'Gabarito Variable', system-ui, sans-serif;
+  font-family: var(--sans);
+  font-feature-settings: 'ss01';
   color: var(--ink);
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -35,23 +46,25 @@ body {
 
 /* ---- pieces every stage shares ---- */
 .s-btn {
-  font: 700 30px/1 'Gabarito Variable', sans-serif;
+  font: 650 28px/1 var(--sans);
   color: #fff;
   background: var(--ink);
   border: 0;
-  border-radius: 14px;
-  padding: 20px 28px 21px;
+  border-radius: 12px;
+  padding: 19px 26px 20px;
+  box-shadow: 0 1px 2px rgb(27 33 48 / 0.12);
   cursor: pointer;
   transition: transform 0.2s var(--spring), background 0.2s;
 }
 .s-btn:hover {
-  transform: scale(1.04);
+  transform: translateY(-2px);
 }
 .s-btn:active {
   transform: scale(0.96);
 }
 .s-btn.light {
   background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(27 33 48 / 0.08);
   color: var(--ink);
 }
 .s-btn.code {
@@ -64,20 +77,19 @@ body {
   transform: none;
 }
 .deck :focus-visible {
-  outline: 5px solid #fff;
-  outline-offset: 3px;
-  box-shadow: 0 0 0 3px #000;
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
 }
 
 .s-tabs {
   display: inline-flex;
-  background: rgb(0 0 0 / 0.14);
-  border-radius: 16px;
+  background: rgb(27 33 48 / 0.07);
+  border-radius: 14px;
   padding: 6px;
   gap: 4px;
 }
 .s-tabs button {
-  font: 700 27px/1 'Gabarito Variable', sans-serif;
+  font: 650 26px/1 var(--sans);
   border: 0;
   background: none;
   color: var(--ink);
@@ -99,6 +111,7 @@ body {
 .s-card {
   background: #fff;
   border-radius: 18px;
+  box-shadow: 0 0 0 1px rgb(27 33 48 / 0.06), 0 12px 32px -18px rgb(27 33 48 / 0.28);
 }
 .s-dark {
   background: #1f1f1f;

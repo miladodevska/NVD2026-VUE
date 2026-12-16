@@ -39,7 +39,7 @@ ul {
 }
 li {
   padding: 24px 0;
-  border-top: 5px solid #000;
+  border-top: 5px solid var(--ink);
   text-wrap: balance;
 }
 .real {

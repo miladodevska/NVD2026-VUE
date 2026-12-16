@@ -79,7 +79,7 @@ b {
 .big .s-btn {
   margin-top: 26px;
   background: #eee;
-  color: #000;
+  color: var(--ink);
   font-size: 26px;
 }
 ol {
@@ -97,7 +97,7 @@ li {
   font: 600 28px/1 var(--mono);
   padding: 21px 28px;
   border-radius: 14px;
-  background: rgb(0 0 0 / 0.12);
+  background: rgb(27 33 48 / 0.12);
   transition:
     background 0.25s,
     color 0.25s,
@@ -107,7 +107,7 @@ li {
   background: #fff;
 }
 .on {
-  background: #000;
+  background: var(--ink);
   color: #fff;
   transform: translateX(26px);
 }

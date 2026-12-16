@@ -62,13 +62,13 @@ onBeforeUnmount(() => run++)
 .chips button {
   border: 0;
   border-radius: 12px;
-  background: rgb(0 0 0 / 0.12);
+  background: rgb(27 33 48 / 0.12);
   font: 600 27px/1 var(--mono);
   padding: 20px 22px;
   cursor: pointer;
 }
 .chips .on {
-  background: #000;
+  background: var(--ink);
   color: #fff;
 }
 .road {
@@ -119,7 +119,7 @@ onBeforeUnmount(() => run++)
   top: -60px;
   width: 44px;
   height: 130px;
-  background: #000;
+  background: var(--ink);
   border-radius: 12px;
 }
 .arm {
@@ -129,7 +129,7 @@ onBeforeUnmount(() => run++)
   width: 640px;
   height: 34px;
   border-radius: 17px;
-  background: repeating-linear-gradient(115deg, #000 0 46px, #fff 46px 92px);
+  background: repeating-linear-gradient(115deg, var(--ink) 0 46px, #fff 46px 92px);
   clip-path: inset(0 0 0 0 round 17px);
   transition: clip-path 0.6s var(--ease);
 }
@@ -147,7 +147,7 @@ onBeforeUnmount(() => run++)
   display: block;
 }
 .ask b {
-  background: #000;
+  background: var(--ink);
   color: #fff;
   border-radius: 9px;
   padding: 8px 14px;
@@ -173,13 +173,13 @@ onBeforeUnmount(() => run++)
   padding: 0 34px;
 }
 .land.bad {
-  background: #000;
+  background: var(--ink);
   color: #fff;
 }
 .land strong {
   font-size: 120px;
   line-height: 1;
-  font-weight: 900;
+  font-weight: 800;
 }
 .land b {
   display: block;

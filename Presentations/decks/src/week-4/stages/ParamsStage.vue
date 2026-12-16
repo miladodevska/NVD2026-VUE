@@ -37,7 +37,7 @@ watch(() => props.step, (s) => (id.value = books[[1, 0, 2][s]].id))
   display: flex;
   align-items: end;
   justify-content: space-between;
-  border-bottom: 14px solid #000;
+  border-bottom: 14px solid var(--ink);
 }
 .shelf button {
   border: 0;
@@ -77,7 +77,7 @@ mark {
   top: 524px;
   width: 50px;
   fill: none;
-  stroke: #000;
+  stroke: var(--ink);
   stroke-width: 9;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -93,7 +93,7 @@ mark {
   right: 64px;
   top: 636px;
   height: 330px;
-  background: #000;
+  background: var(--ink);
   color: #fff;
   border-radius: 24px;
   padding: 28px 34px;
@@ -108,7 +108,7 @@ code {
   margin-right: 18px;
 }
 .page mark {
-  color: #000;
+  color: var(--ink);
   font-size: 29px;
 }
 .page:not(.show) mark {

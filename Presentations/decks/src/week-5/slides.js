@@ -2,6 +2,7 @@ import { markRaw } from 'vue'
 import Cover from '../engine/Cover.vue'
 import Opener from '../engine/Opener.vue'
 import Quiz from '../engine/Quiz.vue'
+import Statement from '../engine/Statement.vue'
 import StateStage from './stages/StateStage.vue'
 import ThreeStage from './stages/ThreeStage.vue'
 import TwiceStage from './stages/TwiceStage.vue'
@@ -24,6 +25,7 @@ const slides = [
   { id: 'state', spine: 'What is state?', color: c9, title: 'State is what your app remembers', stage: StateStage },
 
   // ---------------------------------------------------------------- Chapter 9
+  { id: 'idea-owner', spine: 'Who owns it?', color: c9, stage: Statement, props: { text: 'When two components need the same data, one place has to own it.', sub: 'Chapter 9 compares the places you already know.' } },
   {
     id: 'ch9', spine: 'Chapter 9', color: c9, opener: true, title: 'Chapter 9: who holds the data?', stage: Opener,
     props: {
@@ -40,13 +42,14 @@ const slides = [
     say: ['Week 3: the card asks its parent, and the parent asks App.', 'Week 4: App provides the shelf, the card injects it.', 'This week: the shelf leaves the tree. Every component asks the store.'],
   },
   {
-    id: 'twice', spine: 'One shelf or two?', color: c9, title: 'Call it twice, get two shelves', stage: TwiceStage, steps: 4, top: 170,
-    code: [{ snip: 'inside', focus: [3, 4] }, { snip: 'inside', focus: [4, 4] }, { snip: 'outside', focus: [3, 5] }, { snip: 'outside', focus: [3, 3] }],
+    id: 'twice', spine: 'One shelf or two?', color: c9, title: 'Call it twice, get two shelves', stage: TwiceStage, steps: 4,
+    code: [null, { snip: 'inside', focus: [4, 4] }, { snip: 'outside', focus: [3, 5] }, null],
     say: ['Two pages call useBooks(). Add a book on Discover.', 'My shelf never hears about it. Each call made its own list.', 'Move one line out of the function…', '…and both pages share one list. This is a store in its simplest form.'],
   },
   { id: 'who', spine: 'Who changed it?', color: c9, title: 'A shared ref works, until you ask who changed it', stage: WhoStage },
 
   // --------------------------------------------------------------- Chapter 10
+  { id: 'idea-store', spine: 'What a store is', color: c10, stage: Statement, props: { text: 'A store is shared state with rules: one place to read it, named actions to change it.', sub: 'Pinia is the store Vue recommends.' } },
   {
     id: 'ch10', spine: 'Chapter 10', color: c10, opener: true, title: 'Chapter 10: Pinia, one store for everyone', stage: Opener,
     props: {
@@ -59,40 +62,41 @@ const slides = [
     },
   },
   {
-    id: 'known', spine: 'You know this already', color: c10, title: 'You already know how to write a store', stage: KnownStage, steps: 5, fs: 20,
+    id: 'known', spine: 'You know this already', color: c10, title: 'You already know how to write a store', stage: KnownStage, steps: 5,
     code: [{ snip: 'options', morph: true }, { snip: 'store', morph: true }, { snip: 'store', focus: [4, 8], morph: true }, { snip: 'store', focus: [10, 24], morph: true }, { snip: 'store', focus: [26, 61], morph: true }],
     say: ['This is week 2: data, computed, methods.', 'And this is a Pinia store.', 'data becomes state.', 'computed becomes getters.', 'methods become actions.'],
   },
   {
-    id: 'save', spine: 'Install and save', color: c10, title: 'Install Pinia, save every change', stage: SaveStage, steps: 3, fs: 20, top: 170,
-    code: [{ snip: 'main', focus: [12, 13], term: ['npm i pinia', 'added 1 package'] }, { snip: 'main', focus: [12, 13] }, { snip: 'main', focus: [17, 20] }],
+    id: 'save', spine: 'Install and save', color: c10, title: 'Install Pinia, save every change', stage: SaveStage, steps: 3,
+    code: [{ snip: 'main', focus: [12, 13], term: ['npm i pinia', 'added 1 package'] }, null, { snip: 'main', focus: [17, 20] }],
     say: ['Pinia goes in first, because the router will need the store.', 'Change something, then reload. Your change is gone.', '$subscribe runs after every change. Ours saves the books.'],
   },
   {
-    id: 'follow', spine: 'Follow one click', color: c10, title: 'Follow one click', stage: FollowStage, steps: 3, fs: 20, top: 170,
+    id: 'follow', spine: 'Follow one click', color: c10, title: 'Follow one click', stage: FollowStage, steps: 3,
     code: { snip: 'follow' },
     say: ['Mark a book as read and watch the editor.', 'The action changes the state. The getters follow.', 'Removing a book takes the same road.'],
   },
   {
-    id: 'refs', spine: 'storeToRefs', color: c10, title: 'Take values out with storeToRefs', stage: RefsStage, steps: 2, top: 170, fs: 24,
+    id: 'refs', spine: 'storeToRefs', color: c10, title: 'Take values out with storeToRefs', stage: RefsStage, steps: 2,
     code: [{ snip: 'refsWrong', focus: [6, 7] }, { snip: 'refsRight', focus: [7, 8] }],
     say: ['Destructure the store, and you get a copy of today’s value. Press the button.', 'storeToRefs keeps the connection. Actions still come from the store itself.'],
   },
   {
-    id: 'checkbox', spine: 'Getter plus action', color: c10, title: 'A checkbox needs a getter and an action', stage: CheckboxStage, steps: 3, fs: 24,
+    id: 'checkbox', spine: 'Getter plus action', color: c10, title: 'A checkbox needs a getter and an action', stage: CheckboxStage, steps: 3,
     code: [{ snip: 'allRead', focus: [15, 18] }, { snip: 'allRead', focus: [16, 16] }, { snip: 'allRead', focus: [17, 17] }],
     say: ['v-model wants to read and to write. A getter can only be read.', 'get asks the getter: is every book read?', 'set calls the action, and the action changes the books.'],
   },
   {
-    id: 'survive', spine: 'State that stays', color: c10, title: 'Leave the page, keep the search', stage: SurviveStage, steps: 3, fs: 20, top: 170,
-    code: [{ snip: 'discover' }, { snip: 'discover', focus: [5, 8] }, { snip: 'panel', focus: [11, 12] }],
+    id: 'survive', spine: 'State that stays', color: c10, title: 'Leave the page, keep the search', stage: SurviveStage, steps: 3,
+    code: [null, { snip: 'discover', focus: [5, 8] }, { snip: 'panel', focus: [11, 12] }],
     say: ['The same search on two versions of Discover.', 'Leaving a page destroys its component, and everything inside.', 'The store is not part of the page, so its results are still here.'],
   },
   {
-    id: 'guard', spine: 'The route guard', color: c10, title: 'The router asks the store first', stage: GuardStage, steps: 3, top: 170,
+    id: 'guard', spine: 'The route guard', color: c10, title: 'The router asks the store first', stage: GuardStage, steps: 3,
     code: { snip: 'guard', focus: [18, 18] },
     say: ['beforeEnter runs before the page opens. This book is on the shelf.', '“nope” is not on the shelf, so the guard answers /not-found.', 'A provided shelf could not do this. The router is not a component.'],
   },
+  { id: 'idea-rule', spine: 'The rule of thumb', color: c10, stage: Statement, props: { text: 'Keep state close to the components that use it.', sub: 'Move it into a store when many places, or the router, need it.' } },
   { id: 'final', spine: 'The finished app', color: c10, title: 'One store behind every page', stage: FinalStage },
   {
     id: 'quiz', spine: 'Where does it live?', color: c10, title: 'Where should it live?', stage: Quiz, steps: 5,

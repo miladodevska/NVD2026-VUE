@@ -116,7 +116,7 @@ header b {
   top: 0;
   width: 10px;
   height: 130px;
-  background: #000;
+  background: var(--ink);
 }
 .pipe.on {
   opacity: 1;
@@ -135,7 +135,7 @@ header b {
   height: 36px;
   border-radius: 50%;
   background: #fff;
-  border: 8px solid #000;
+  border: 8px solid var(--ink);
   opacity: 0;
 }
 .pipe.on i {
@@ -182,7 +182,7 @@ header b {
   width: 62px;
   height: 62px;
   border: 9px solid #ddd;
-  border-top-color: #000;
+  border-top-color: var(--ink);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }

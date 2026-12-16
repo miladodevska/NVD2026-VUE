@@ -2,10 +2,10 @@
 defineProps({ step: Number })
 const WEEKS = [
   ['One component', '#fff', 340],
-  ['Computed and watchers', '#5aa2ff', 400],
-  ['Components and composables', '#42b883', 450],
-  ['Plugins and routes', '#ff7f63', 500],
-  ['Pinia', '#000', 560],
+  ['Computed and watchers', '#fff', 400],
+  ['Components and composables', '#fff', 450],
+  ['Plugins and routes', 'var(--green-ink)', 500],
+  ['Pinia', 'var(--yellow-ink)', 560],
 ]
 const NEXT = [
   ['Chapter 8', 'animate the shelf'],
@@ -17,7 +17,7 @@ const NEXT = [
 
 <template>
   <div class="books">
-    <div v-for="([t, c, h], i) in WEEKS" :key="t" :style="{ background: c, height: `${h}px`, color: c === '#000' ? '#fff' : '#000', '--i': i }">
+    <div v-for="([t, c, h], i) in WEEKS" :key="t" :style="{ background: c, height: `${h}px`, color: c === '#fff' ? 'var(--ink)' : '#fff', '--i': i }">
       <b>{{ i + 1 }}</b><span>{{ t }}</span>
     </div>
   </div>
@@ -40,6 +40,7 @@ const NEXT = [
 .books div {
   width: 204px;
   border-radius: 8px 8px 0 0;
+  box-shadow: inset 0 0 0 1.5px rgb(27 33 48 / 0.12);
   position: relative;
   animation: rise 0.8s cubic-bezier(0.3, 1.3, 0.6, 1) calc(var(--i) * 0.18s + 0.3s) backwards;
 }
@@ -54,9 +55,7 @@ const NEXT = [
   right: 0;
   bottom: 24px;
   text-align: center;
-  font-size: 96px;
-  line-height: 1;
-  font-weight: 900;
+  font: 500 104px/1 var(--serif);
 }
 .books span {
   position: absolute;
@@ -72,8 +71,8 @@ const NEXT = [
   left: 0;
   width: 1148px;
   bottom: 98px;
-  height: 18px;
-  background: #000;
+  height: 6px;
+  background: var(--ink);
 }
 .next {
   position: absolute;
@@ -83,14 +82,12 @@ const NEXT = [
 }
 h2 {
   margin: 0 0 30px;
-  font-size: 54px;
-  line-height: 1.05;
-  font-weight: 800;
+  font: 500 56px/1.05 var(--serif);
 }
 .next p {
   margin: 0;
   padding: 24px 0;
-  border-top: 5px solid #000;
+  border-top: 2px solid var(--ink);
   font-size: 37px;
   line-height: 1.2;
 }

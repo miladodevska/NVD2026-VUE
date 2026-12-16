@@ -2,6 +2,7 @@ import { markRaw } from 'vue'
 import Cover from '../engine/Cover.vue'
 import Opener from '../engine/Opener.vue'
 import Quiz from '../engine/Quiz.vue'
+import Statement from '../engine/Statement.vue'
 import TodayStage from './stages/TodayStage.vue'
 import DrillStage from './stages/DrillStage.vue'
 import InjectStage from './stages/InjectStage.vue'
@@ -45,27 +46,29 @@ const slides = [
   },
   {
     id: 'drilling', spine: 'Prop drilling', color: c6, title: 'One click, and the whole family has to pass it on', stage: DrillStage, steps: 2,
-    code: [{ snip: 'drill' }, { snip: 'drill', focus: [17, 18] }],
+    code: [null, { snip: 'drill', focus: [17, 18] }],
     say: ['Last week a card could not reach the shelf. Press Remove and follow the message.', 'BookList does nothing with it. It only passes it on.'],
   },
+  { id: 'idea-direct', spine: 'Straight to it', color: c6, stage: Statement, props: { text: 'Data should go straight to the component that needs it.', sub: 'provide and inject skip everyone in between.' } },
   {
     id: 'inject', spine: 'provide / inject', color: c6, title: 'provide and inject skip the middle', stage: InjectStage, steps: 3,
     code: [{ snip: 'provide', focus: [9, 9] }, { snip: 'inject', focus: [14, 14] }, { snip: 'inject', focus: [35, 35] }],
     say: ['App puts the shelf on offer, under the name “shelf”.', 'Any component below can ask for it by that name.', 'The card now calls the shelf itself. BookList can relax.'],
   },
+  { id: 'idea-app', spine: 'For the whole app', color: c6, stage: Statement, props: { text: 'Some things every component needs: an API client, base buttons, a date format.', sub: 'A plugin sets them up once, before the app starts.' } },
   {
-    id: 'plugin', spine: 'Plugins', color: c6, title: 'A plugin sets up the whole app in one line', stage: PluginStage, fs: 26, steps: 4,
-    code: [{ snip: 'api', focus: [3, 10] }, { snip: 'api', focus: [4, 5] }, { snip: 'api', focus: [7, 7] }, { snip: 'useApi', focus: [4, 4] }],
+    id: 'plugin', spine: 'Plugins', color: c6, title: 'A plugin sets up the whole app in one line', stage: PluginStage, steps: 4,
+    code: [{ snip: 'api', focus: [3, 10] }, { snip: 'api', focus: [4, 5] }, { snip: 'api', focus: [7, 7] }, null],
     say: ['A plugin is an object with an install function.', 'app.use(api) runs install. It builds one axios client.', 'provide on the app reaches every component.', 'So any component can ask for the client. Click one.'],
   },
   {
-    id: 'order', spine: 'use, then mount', color: c6, title: 'Plugins go in before the app mounts', stage: OrderStage, fs: 26, steps: 2,
+    id: 'order', spine: 'use, then mount', color: c6, title: 'Plugins go in before the app mounts', stage: OrderStage, steps: 2,
     code: [{ snip: 'main', focus: [10, 14] }, { snip: 'mainWrong', focus: [10, 14] }],
     say: ['First use, then mount. Try the search.', 'Mount first, and the page renders before the plugin arrives.'],
   },
   {
-    id: 'global', spine: 'Global components', color: c6, title: 'Register once, stop importing', stage: GlobalStage, fs: 26, top: 170, steps: 2,
-    code: [{ snip: 'ui' }, { snip: 'ui', focus: [6, 7] }],
+    id: 'global', spine: 'Global components', color: c6, title: 'Register once, stop importing', stage: GlobalStage, steps: 2,
+    code: [null, { snip: 'ui', focus: [6, 7] }],
     say: ['Five files use BaseButton or BaseCard. Each one needs its own import.', 'app.component registers them for the whole app.'],
   },
   {
@@ -74,12 +77,12 @@ const slides = [
     say: ['Open Library has its own field names. We turn each result into a BookNook book.', 'The id loses its /works/ prefix.', 'The title stays the same.', 'They send a list of authors. We take the first one.', 'The year gets a shorter name.', 'And the cover number becomes a picture.'],
   },
   {
-    id: 'dynamic', spine: '<component :is>', color: c6, title: 'One tag, any component', stage: DynamicStage, top: 170, steps: 3,
-    code: [{ snip: 'dynamic', focus: [10, 11] }, { snip: 'dynamic', focus: [21, 21] }, { snip: 'dynamic', focus: [16, 17] }],
+    id: 'dynamic', spine: '<component :is>', color: c6, title: 'One tag, any component', stage: DynamicStage, steps: 3,
+    code: [{ snip: 'dynamic', focus: [10, 11] }, { snip: 'dynamic', focus: [21, 21] }, null],
     say: ['Two layouts live in one object. layout holds the name of the current one.', 'The tag renders whichever component :is points to.', 'The buttons only change a word. Vue swaps the rest.'],
   },
   {
-    id: 'mixins', spine: 'Why not mixins?', color: c6, title: 'You will meet mixins in older code', stage: MixinStage, fs: 24, steps: 3,
+    id: 'mixins', spine: 'Why not mixins?', color: c6, title: 'You will meet mixins in older code', stage: MixinStage, steps: 3,
     code: [{ snip: 'mixin' }, { snip: 'mixin', focus: [12, 12] }, { snip: 'composable', focus: [5, 6] }],
     say: ['A mixin pours its data into your component.', 'Both mixins bring an error. The last one wins, silently.', 'With composables you see where each name comes from, and you can rename it.'],
   },
@@ -108,33 +111,34 @@ const slides = [
     },
   },
   { id: 'spa', spine: 'One page, many views', color: c7, title: 'Change the page without reloading it', stage: SpaStage },
+  { id: 'idea-url', spine: 'The URL decides', color: c7, stage: Statement, props: { text: 'In a single-page app, the URL picks the component.', sub: 'The browser never loads a new page. Vue Router swaps what is inside it.' } },
   {
-    id: 'routes', spine: 'The route table', color: c7, title: 'Each URL has a component', stage: RoutesStage, steps: 5, fs: 19, top: 150, split: 1240,
+    id: 'routes', spine: 'The route table', color: c7, title: 'Each URL has a component', stage: RoutesStage, steps: 5, split: 1240,
     code: { snip: 'routes' },
     say: 'Type a URL. The editor shows which route answers.',
   },
   {
     id: 'routerview', spine: 'RouterView', color: c7, title: 'RouterLink moves you, RouterView shows the page', stage: LayoutStage, steps: 4,
-    code: [{ snip: 'layout' }, { snip: 'layout', focus: [14, 17] }, { snip: 'layout', focus: [25, 25] }, { snip: 'after', focus: [34, 36] }],
+    code: [null, { snip: 'layout', focus: [14, 17] }, { snip: 'layout', focus: [25, 25] }, { snip: 'after', focus: [34, 36] }],
     say: ['This is the real app. Click around.', 'RouterLink changes the URL without a reload.', 'RouterView is the spot where the matching page renders.', 'afterEach runs after every visit. Ours renames the browser tab.'],
   },
   {
-    id: 'params', spine: 'Params: /books/:id', color: c7, title: 'One route serves every book', stage: ParamsStage, top: 170, steps: 3,
+    id: 'params', spine: 'Params: /books/:id', color: c7, title: 'One route serves every book', stage: ParamsStage, steps: 3,
     code: [{ snip: 'bookRoute', focus: [13, 13] }, { snip: 'bookRoute', focus: [15, 15] }, { snip: 'bookView', focus: [5, 10] }],
     say: ['The colon makes :id a blank that any value can fill.', 'props: true hands that value to the page as a prop.', 'The page uses the id to find its book. Pick another one.'],
   },
   {
     id: 'nested', spine: 'Nested routes', color: c7, title: 'A page can have its own RouterView', stage: NestedStage, steps: 3,
-    code: [{ snip: 'nestedRoute', focus: [16, 19] }, { snip: 'nestedView', focus: [19, 20] }, { snip: 'nestedView', focus: [23, 23] }],
+    code: [{ snip: 'nestedRoute', focus: [16, 19] }, null, { snip: 'nestedView', focus: [23, 23] }],
     say: ['The book page has children: Overview and Notes.', 'Switch tabs. The outer layers stay exactly where they are.', 'Only the innermost RouterView changes. Pull the layers apart to see it.'],
   },
   {
-    id: 'lazy', spine: 'Lazy loading', color: c7, title: 'Pages load when someone visits them', stage: LazyStage, fs: 24, steps: 3,
-    code: [{ snip: 'lazy', focus: [2, 5] }, { snip: 'lazy', focus: [9, 9] }, { snip: 'lazy', focus: [9, 9] }],
+    id: 'lazy', spine: 'Lazy loading', color: c7, title: 'Pages load when someone visits them', stage: LazyStage, steps: 3,
+    code: [{ snip: 'lazy', focus: [2, 5] }, { snip: 'lazy', focus: [9, 9] }, null],
     say: ['A normal import ships with the first load.', 'An arrow function with import() waits for the first visit.', 'Go back, and nothing loads again. The browser already has it.'],
   },
   {
-    id: 'push', spine: 'router.push', color: c7, title: 'Code can navigate too', stage: PushStage, fs: 24, top: 170, steps: 2,
+    id: 'push', spine: 'router.push', color: c7, title: 'Code can navigate too', stage: PushStage, steps: 2,
     code: [{ snip: 'push', focus: [13, 13] }, { snip: 'push', focus: [7, 9] }],
     say: ['After you add a book, we want to land on its page.', 'router.push does what a RouterLink does, from JavaScript.'],
   },

@@ -84,7 +84,7 @@ header {
   padding-bottom: 12px;
 }
 header b {
-  color: #000;
+  color: var(--ink);
   background: var(--yellow);
   padding: 8px 14px;
   border-radius: 8px;
@@ -117,7 +117,7 @@ header b {
 }
 .list button:hover {
   background: #fff;
-  color: #000;
+  color: var(--ink);
 }
 .panel .stats {
   color: #b5cea8;

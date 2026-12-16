@@ -37,7 +37,7 @@ const xray = computed(() => LENSES[lens.value].show)
 .lenses button {
   border: 0;
   text-align: left;
-  background: rgb(0 0 0 / 0.13);
+  background: rgb(27 33 48 / 0.13);
   border-radius: 16px;
   padding: 29px 30px;
   font: 600 31px/1 var(--mono);
@@ -49,11 +49,11 @@ const xray = computed(() => LENSES[lens.value].show)
     transform 0.35s var(--spring);
 }
 .lenses .plain {
-  font: 700 35px/0.9 'Gabarito Variable', sans-serif;
+  font: 700 35px/0.9 var(--sans);
   letter-spacing: 0;
 }
 .lenses .on {
-  background: #000;
+  background: var(--ink);
   color: #fff;
   transform: translateX(22px);
 }

@@ -150,7 +150,7 @@ onBeforeUnmount(() => {
   right: -4px;
   top: -4px;
   background: var(--x);
-  color: #000;
+  color: var(--ink);
   font: 600 18px/1 var(--mono);
   padding: 7px 10px;
   border-radius: 8px 6px 0 8px;

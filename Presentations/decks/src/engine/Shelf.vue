@@ -22,7 +22,7 @@ const books = computed(() => {
     const now = i === props.index
     const style = props.big
       ? { width: `${w - 6}px`, height: `${h}px`, left: `${64 + k * w}px`, bottom: '96px', '--d': `${props.cover ? k * 45 : 0}ms` }
-      : { width: '20px', height: `${h / 12 + (now ? 22 : 0)}px`, left: `${64 + k * 25}px`, bottom: '24px', '--d': `${k * 12}ms` }
+      : { width: '22px', height: now ? '14px' : '5px', left: `${64 + k * 28}px`, bottom: '44px', '--d': `${k * 12}ms` }
     return { s, i, now, style, read: i < props.index, band: ['one', 'two', ''][k % 3] }
   })
 })
@@ -35,7 +35,7 @@ const books = computed(() => {
       :key="b.s.id"
       class="book"
       :class="[b.band, { now: b.now, read: b.read, opener: b.s.opener, other: b.s.color !== slides[0].color }]"
-      :style="{ ...b.style, '--c': `var(--${b.s.color})` }"
+      :style="{ ...b.style, '--c': `var(--${b.s.color})`, '--a': `var(--${b.s.color}-ink)` }"
       :title="b.s.spine"
       :aria-label="b.s.spine"
       @click="emit('pick', b.i)"
@@ -53,28 +53,29 @@ const books = computed(() => {
   pointer-events: none;
   z-index: 10;
 }
+/* small: a row of slim marks, the current one taller */
 .plank {
   position: absolute;
   left: 64px;
-  height: 4px;
-  bottom: 20px;
-  width: calc(25px * v-bind('slides.length - 1') - 5px);
-  background: #000;
+  height: 0;
+  bottom: 44px;
+  width: 0;
+  background: var(--ink);
   transition: all 0.8s var(--ease);
 }
 .big .plank {
   left: -600px;
   width: 3120px;
-  bottom: 78px;
-  height: 18px;
+  bottom: 90px;
+  height: 6px;
 }
 .book {
   position: absolute;
   pointer-events: auto;
   border: 0;
   padding: 0;
-  border-radius: 4px 4px 0 0;
-  background: var(--c);
+  border-radius: 3px;
+  background: var(--a);
   cursor: pointer;
   overflow: hidden;
   transition:
@@ -83,68 +84,67 @@ const books = computed(() => {
     height 0.5s var(--ease) var(--d),
     bottom 0.8s var(--ease) var(--d),
     background-color 0.4s,
-    transform 0.25s var(--spring);
+    border-radius 0.4s,
+    transform 0.3s var(--ease);
 }
 .shelf:not(.big) .book {
-  background: #000;
-  opacity: 0.18;
+  opacity: 0.22;
+  background: var(--ink);
 }
 .shelf:not(.big) .book.read {
-  opacity: 1;
+  opacity: 0.55;
 }
 .shelf:not(.big) .book.now {
   opacity: 1;
-  background: #000;
+  background: var(--a);
 }
 .shelf:not(.big) .book:hover {
-  opacity: 0.7;
+  opacity: 0.8;
 }
+/* big: real spines, white with a band in the chapter colour */
 .big .book {
   background: #fff;
-}
-.big .book.other {
-  background: var(--c);
+  border-radius: 6px 6px 0 0;
+  box-shadow: inset 0 0 0 1.5px rgb(27 33 48 / 0.12);
 }
 .book::before {
   content: '';
   position: absolute;
-  inset: 22px 0 auto;
-  height: 9px;
-  background: currentColor;
-  color: #000;
+  inset: 26px 0 auto;
+  height: 6px;
+  background: var(--a);
   opacity: 0;
 }
-.big .one::before,
-.big .two::before {
+.big .book::before {
   opacity: 1;
   transition: opacity 0.4s 0.5s;
 }
 .big .two::before {
-  height: 30px;
+  height: 22px;
   background: none;
-  border-block: 7px solid currentColor;
-}
-.big .opener::before {
-  color: #fff;
-}
-.big:not(.cover) .book {
-  background: var(--c);
+  border-block: 4px solid var(--a);
 }
 .big .book.opener {
-  background: #000;
+  background: var(--a);
   color: #fff;
+  box-shadow: none;
+}
+.big .book.opener::before {
+  background: #fff;
+  opacity: 0.6;
 }
 .big .book:hover {
-  transform: translateY(-34px);
+  transform: translateY(-26px);
 }
 .book span {
   position: absolute;
   left: 50%;
-  bottom: 26px;
+  bottom: 30px;
   transform-origin: 0 50%;
   transform: rotate(-90deg);
   white-space: nowrap;
-  font: 700 35px/1 'Gabarito Variable', sans-serif;
+  font: 600 30px/1 var(--sans);
+  letter-spacing: -0.01em;
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -152,13 +152,12 @@ const books = computed(() => {
   opacity: 1;
   transition: opacity 0.5s 0.6s;
 }
-/* the cover's entrance: books drop onto the plank one after another */
 .cover .book {
-  animation: drop 0.7s var(--d) cubic-bezier(0.3, 1.3, 0.6, 1) backwards;
+  animation: drop 0.9s var(--d) var(--ease) backwards;
 }
 @keyframes drop {
   from {
-    transform: translateY(-1100px) rotate(6deg);
+    transform: translateY(-900px);
   }
 }
 </style>

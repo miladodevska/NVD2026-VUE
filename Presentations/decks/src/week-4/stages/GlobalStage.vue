@@ -79,7 +79,7 @@ code {
 .count b {
   font-size: 120px;
   line-height: 0.8;
-  font-weight: 900;
+  font-weight: 800;
 }
 .s-btn {
   position: absolute;

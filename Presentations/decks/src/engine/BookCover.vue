@@ -13,6 +13,6 @@ const src = computed(() => coverUri(props.id))
 .cover {
   display: block;
   border-radius: 3px 6px 6px 3px;
-  box-shadow: inset 5px 0 0 rgb(0 0 0 / 0.2);
+  box-shadow: inset 5px 0 0 rgb(27 33 48 / 0.2);
 }
 </style>

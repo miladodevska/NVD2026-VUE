@@ -37,10 +37,10 @@ const PAIRS = [
     opacity 0.4s calc(var(--i) * 0.12s);
 }
 .old {
-  background: rgb(0 0 0 / 0.14);
+  background: rgb(27 33 48 / 0.14);
 }
 .new {
-  background: #000;
+  background: var(--ink);
   color: #fff;
   opacity: 0;
 }
@@ -54,7 +54,7 @@ const PAIRS = [
 .on .new {
   transform: translateX(278px) scale(1.04);
   background: #fff;
-  color: #000;
+  color: var(--ink);
 }
 .pair span {
   position: absolute;

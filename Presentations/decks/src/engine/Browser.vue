@@ -61,11 +61,11 @@ function submit(e) {
   background: #fff;
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 30px 70px -22px rgb(0 0 0 / 0.55);
+  box-shadow: 0 30px 70px -22px rgb(27 33 48 / 0.55);
 }
 header {
   height: 50px;
-  background: #000;
+  background: var(--ink);
   display: flex;
   align-items: end;
   gap: 9px;
@@ -83,7 +83,7 @@ header i {
   background: #fff;
   border-radius: 11px 11px 0 0;
   padding: 10px 26px 11px;
-  font: 600 20px/1 'Gabarito Variable', sans-serif;
+  font: 600 20px/1 var(--sans);
   min-width: 230px;
   transition: background 0.3s, transform 0.3s var(--spring);
   transform-origin: 50% 100%;
@@ -114,7 +114,7 @@ form button {
 form svg {
   display: block;
   fill: none;
-  stroke: #000;
+  stroke: var(--ink);
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -138,19 +138,19 @@ input {
   border: 0;
   background: none;
   font: inherit;
-  color: #000;
+  color: var(--ink);
   padding: 0;
   outline: none;
 }
 label:focus-within {
-  box-shadow: 0 0 0 3px #000;
+  box-shadow: 0 0 0 3px var(--ink);
 }
 .deck label input:focus-visible {
   outline: none;
   box-shadow: none;
 }
 form em {
-  font: 600 17px/1 'Gabarito Variable', sans-serif;
+  font: 600 17px/1 var(--sans);
   background: #eee;
   padding: 8px 12px;
   border-radius: 8px;

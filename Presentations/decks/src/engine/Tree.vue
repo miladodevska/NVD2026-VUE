@@ -123,7 +123,7 @@ svg {
   overflow: visible;
 }
 .wire {
-  stroke: #000;
+  stroke: var(--ink);
   stroke-width: 6;
   fill: none;
 }
@@ -160,7 +160,7 @@ svg {
     opacity 0.3s;
 }
 .lit {
-  background: #000;
+  background: var(--ink);
   color: #fff;
 }
 .idle {
@@ -198,15 +198,15 @@ svg {
 .card button {
   border: 0;
   border-radius: 10px;
-  background: #000;
+  background: var(--ink);
   color: #fff;
-  font: 700 23px/1 'Gabarito Variable', sans-serif;
+  font: 700 23px/1 var(--sans);
   padding: 13px 18px;
   cursor: pointer;
 }
 .lit button {
   background: #fff;
-  color: #000;
+  color: var(--ink);
 }
 .card-leave-active {
   transition:
@@ -230,7 +230,7 @@ svg {
   height: 46px;
   border-radius: 50%;
   background: #fff;
-  border: 9px solid #000;
+  border: 9px solid var(--ink);
   opacity: 0;
   pointer-events: none;
   z-index: 3;
@@ -242,7 +242,7 @@ svg {
   top: 618px;
   margin: 0;
   font: 600 27px/1 var(--mono);
-  background: #000;
+  background: var(--ink);
   color: #fff;
   padding: 17px 20px;
   border-radius: 12px;

@@ -60,7 +60,7 @@ watch(() => props.step, () => (tried.value = []))
 button {
   border: 0;
   background: #fff;
-  color: #000;
+  color: var(--ink);
   border-radius: 22px;
   min-height: 170px;
   padding: 20px;
@@ -83,7 +83,7 @@ button:hover {
   }
 }
 .right {
-  background: #000;
+  background: var(--ink);
   color: #fff;
   transform: scale(1.05);
 }

@@ -1,5 +1,4 @@
-import '@fontsource-variable/gabarito/wght.css'
-import '@fontsource-variable/jetbrains-mono/wght.css'
+import './engine/fonts.css'
 import './engine/base.css'
 import { createApp } from 'vue'
 import Deck from './engine/Deck.vue'

@@ -28,7 +28,7 @@ li {
   display: grid;
   grid-template-columns: 720px 1fr;
   align-items: baseline;
-  border-top: 8px solid #000;
+  border-top: 2px solid var(--ink);
   padding: 44px 0 50px;
   animation: in 0.7s var(--ease) calc(var(--i) * 0.14s + 0.3s) backwards;
 }
@@ -41,9 +41,7 @@ li {
   }
 }
 strong {
-  font-size: 72px;
-  line-height: 1;
-  font-weight: 800;
+  font: 500 72px/1 var(--serif);
 }
 span {
   font-size: 42px;

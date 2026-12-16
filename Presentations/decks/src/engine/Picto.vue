@@ -100,10 +100,10 @@ svg {
 svg svg { overflow: hidden; }
 .w { fill: #fff; }
 .c { fill: var(--field, #fff); }
-.k { fill: #fff; stroke: #000; stroke-width: 6; }
+.k { fill: #fff; stroke: var(--ink); stroke-width: 6; }
 .ghost { opacity: 0.22; }
-.line { fill: none; stroke: #000; stroke-width: 9; stroke-linecap: round; }
-.thin { stroke: rgb(0 0 0 / 0.22); stroke-width: 7; }
+.line { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.thin { stroke: rgb(27 33 48 / 0.22); stroke-width: 7; }
 .gap { stroke: rgb(255 255 255 / 0.9); stroke-width: 20; stroke-linecap: round; }
 .prong { stroke: #fff; stroke-width: 13; stroke-linecap: round; }
 .plug { animation: plug 3s var(--ease) infinite; }

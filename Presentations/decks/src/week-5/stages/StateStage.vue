@@ -64,7 +64,7 @@ const C = 2 * Math.PI * 92
 .state button {
   border: 0;
   background: #fff;
-  color: #000;
+  color: var(--ink);
   border-radius: 10px;
   font: 600 23px/1 var(--mono);
   padding: 14px 12px;
@@ -118,7 +118,7 @@ const C = 2 * Math.PI * 92
   rotate: -90deg;
 }
 .ring .on {
-  stroke: #000;
+  stroke: var(--ink);
   transition: stroke-dasharray 0.6s var(--ease);
 }
 .ring b {

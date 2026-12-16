@@ -90,16 +90,16 @@ h2 {
 .panel :deep(input) {
   flex: 1;
   min-width: 0;
-  font: 600 27px/1 'Gabarito Variable', sans-serif;
-  border: 4px solid #000;
+  font: 600 27px/1 var(--sans);
+  border: 4px solid var(--ink);
   border-radius: 12px;
   padding: 12px 16px;
 }
 .panel :deep(.q button) {
   border: 0;
-  background: #000;
+  background: var(--ink);
   color: #fff;
-  font: 700 26px/1 'Gabarito Variable', sans-serif;
+  font: 700 26px/1 var(--sans);
   border-radius: 12px;
   padding: 0 22px;
   cursor: pointer;

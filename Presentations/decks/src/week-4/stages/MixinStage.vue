@@ -23,7 +23,7 @@ defineProps({ step: { type: Number, default: 0 } })
 .src,
 .comp {
   position: absolute;
-  background: #000;
+  background: var(--ink);
   color: #fff;
   border-radius: 22px;
   padding: 26px 30px;

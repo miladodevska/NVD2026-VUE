@@ -89,7 +89,7 @@ const readers = computed(() => `${pageStats.value.read} of ${pageStats.value.tot
   transition: box-shadow 0.3s;
 }
 .hot {
-  box-shadow: 0 0 0 10px #000;
+  box-shadow: 0 0 0 10px var(--ink);
 }
 header {
   font-size: 34px;
@@ -112,9 +112,9 @@ header {
 }
 .bk button {
   border: 0;
-  background: #000;
+  background: var(--ink);
   color: #fff;
-  font: 700 22px/1 'Gabarito Variable', sans-serif;
+  font: 700 22px/1 var(--sans);
   border-radius: 9px;
   padding: 12px 0;
   width: 112px;
@@ -122,7 +122,7 @@ header {
 }
 .bk .x {
   background: #eee;
-  color: #000;
+  color: var(--ink);
 }
 .bk button:disabled {
   opacity: 0.35;
@@ -149,14 +149,14 @@ header {
   line-height: 1;
   padding: 21px 0 23px;
   border-radius: 14px;
-  background: rgb(0 0 0 / 0.12);
+  background: rgb(27 33 48 / 0.12);
   transition:
     background 0.25s,
     color 0.25s,
     transform 0.3s var(--spring);
 }
 .stops .on {
-  background: #000;
+  background: var(--ink);
   color: #fff;
   transform: scale(1.06);
 }
@@ -183,6 +183,6 @@ header {
   box-shadow: 0 0 0 7px #fff;
 }
 .flash * {
-  color: #000;
+  color: var(--ink);
 }
 </style>

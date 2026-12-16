@@ -93,7 +93,7 @@ header b {
   margin-left: -100px;
   text-align: center;
   font: 600 30px/1 var(--mono);
-  background: #000;
+  background: var(--ink);
   color: #fff;
   border-radius: 14px;
   padding: 22px 0;
@@ -107,7 +107,7 @@ header b {
   position: absolute;
   left: 396px;
   width: 8px;
-  background: #000;
+  background: var(--ink);
   height: 20px;
   transition: height 0.7s var(--ease);
 }

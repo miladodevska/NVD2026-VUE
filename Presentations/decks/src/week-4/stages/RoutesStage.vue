@@ -68,7 +68,7 @@ input {
   outline: none;
 }
 input:focus {
-  box-shadow: 0 0 0 5px #000;
+  box-shadow: 0 0 0 5px var(--ink);
 }
 .chips {
   position: absolute;
@@ -82,14 +82,14 @@ input:focus {
 .chips button {
   border: 0;
   border-radius: 12px;
-  background: rgb(0 0 0 / 0.14);
+  background: rgb(27 33 48 / 0.14);
   font: 600 23px/1 var(--mono);
   padding: 16px 18px;
   cursor: pointer;
   transition: background 0.2s;
 }
 .chips .on {
-  background: #000;
+  background: var(--ink);
   color: #fff;
 }
 .out {
@@ -114,7 +114,7 @@ code {
 .view {
   height: 300px;
   border-radius: 24px;
-  background: #000;
+  background: var(--ink);
   color: #fff;
   padding: 30px;
 }
@@ -125,7 +125,7 @@ code {
   height: 180px;
   margin-top: 26px;
   background: #fff;
-  color: #000;
+  color: var(--ink);
 }
 .params {
   font: 600 31px/1 var(--mono) !important;
